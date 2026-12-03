@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="D.G.S. — Dead Ground: Shadows. Режимы игры, дополнения, галерея и обновления для Android и Windows.">
+  <title>D.G.S. — Dead Ground: Shadows</title>
+  <link rel="icon" href="assets/dgs-icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="D.G.S., главная"><img class="brand-icon" src="assets/dgs-icon.png" alt="" width="34" height="34"><span>D.G.S.</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav id="nav" aria-label="Разделы сайта">
+      <a href="#game">Игра</a><a href="#modes">Режимы</a><a href="#dlc">Дополнения</a><a href="#gallery">Галерея</a><a href="#news">Обновления</a>
+    </nav>
+    <a class="button button-outline header-action" href="#download">Скачать</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="title">
+    <div class="hero-image" id="hero-image"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Превью сайта <span aria-hidden="true">/</span> Android и Windows</p>
+      <h1 id="title">DEAD GROUND<span>SHADOWS</span></h1>
+      <p class="hero-copy">Тактическая игра с видом сверху. Веди отряд через Зону, ищи артефакты и сражайся за контроль над территориями.</p>
+      <div class="actions"><a class="button" href="#download">Скачать игру</a><a class="button button-outline" href="#gallery">Открыть галерею</a></div>
+    </div>
+    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">1.5 (374)</span></span><span id="hero-caption"></span></div>
+  </section>
+
+  <section class="wrap section" id="game">
+    <div class="section-head"><p class="eyebrow">Игровой процесс</p><h2>За периметром</h2></div>
+    <div class="mechanics">
+      <article><span class="feature-mark" aria-hidden="true">◎</span><h3>Разведка</h3><p>Прокладывай маршрут по карте в КПК, обходи аномалии и ищи артефакты с детектором.</p></article>
+      <article><span class="feature-mark" aria-hidden="true">◈</span><h3>Снаряжение</h3><p>Следи за весом рюкзака, пополняй запасы у торговцев и ремонтируй экипировку перед вылазкой.</p></article>
+      <article><span class="feature-mark" aria-hidden="true">⊕</span><h3>Выживание</h3><p>Ищи укрытие при выбросе. В «Истории Скифа» учитывай голод, жажду и усталость.</p></article>
+    </div>
+  </section>
+
+  <section class="section section-band" id="modes">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Режимы</p><h2>Выбери свою игру</h2></div>
+      <div class="mode-grid" id="mode-list"></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="dlc">
+    <div class="section-head"><p class="eyebrow">Дополнения</p><h2>Дальше по Зоне</h2></div>
+    <div class="dlc-grid">
+      <article class="dlc" id="dlc-lands"><div><p class="eyebrow">DLC</p><h3>Новые земли</h3><p>Кампания на новых территориях, сюжет «Последний сигнал», бои на «Арене», операции «Контрактника» и волны противников в «Пустоши».</p></div></article>
+      <article class="dlc" id="dlc-skif"><div><p class="eyebrow">DLC</p><h3>История Скифа</h3><p>Кампания со стартом на Малой Зоне, своим КПК и механиками голода, жажды и сна. У дополнения есть собственный режим «Захват Зоны».</p></div></article>
+    </div>
+  </section>
+
+  <section class="section section-band" id="gallery">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Галерея</p><h2>Кадры из игры</h2></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <p class="muted" id="gallery-empty" hidden>Игровые скриншоты пока недоступны.</p>
+    </div>
+  </section>
+  <dialog id="viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-toolbar">
+      <p id="viewer-caption"></p>
+      <button class="icon-button" id="viewer-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage" tabindex="0" role="region" aria-label="Область просмотра кадра">
+      <div class="viewer-canvas"><img id="viewer-image" width="1600" height="900" alt=""></div>
+    </div>
+    <div class="viewer-controls">
+      <div class="viewer-buttons" role="group" aria-label="Переключение кадров">
+        <button class="icon-button" id="viewer-prev" type="button" aria-label="Предыдущий кадр">‹</button>
+        <span id="viewer-count" aria-live="polite"></span>
+        <button class="icon-button" id="viewer-next" type="button" aria-label="Следующий кадр">›</button>
+      </div>
+      <div class="viewer-buttons" role="group" aria-label="Масштаб кадра">
+        <button class="icon-button" id="viewer-smaller" type="button" aria-label="Уменьшить кадр" disabled>−</button>
+        <button class="icon-button" id="viewer-reset" type="button" aria-label="Сбросить масштаб" title="Сбросить масштаб">100%</button>
+        <button class="icon-button" id="viewer-larger" type="button" aria-label="Увеличить кадр">+</button>
+      </div>
+    </div>
+  </dialog>
+
+  <section class="wrap section info-grid">
+    <div id="requirements">
+      <div class="section-head"><p class="eyebrow">Совместимость</p><h2>Системные требования</h2></div>
+      <dl class="spec" id="requirements-list"></dl>
+    </div>
+    <div id="news">
+      <div class="section-head"><p class="eyebrow">История обновлений</p><h2>Журнал версий</h2></div>
+      <ol class="timeline" id="history-list"></ol>
+    </div>
+  </section>
+
+  <section class="section section-band" id="download">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Ссылки на файлы ожидают согласования.</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>Контрольные суммы SHA-256</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
+      <div class="download-grid" id="downloads"></div>
+      <div class="install" id="install">
+        <h3>Установка и обновление</h3>
+        <details open><summary>Android</summary><p>Открой APK на устройстве. Если Android запросит разрешение на установку из этого источника, выдай его приложению, из которого открываешь APK. Для обновления поверх установленной игры нужна сборка с той же подписью.</p></details>
+        <details><summary>Windows</summary><p>Распакуй архив целиком в отдельную папку и запусти DGS.exe. Оставь DGS.pck и библиотеку Fusion рядом с программой. Перед переустановкой или переносом сделай копию папки DeadGroundShadows из %APPDATA%.</p></details>
+        <details><summary>Накопительный патч</summary><p>Сверь базовую сборку в меню «Обновления» с указанием на патче. Импортируй файл .dgspatch, проверь версию и описание, установи обновление и перезапусти игру. Для перехода на 374 нужна полная сборка 374.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="update-archive" aria-labelledby="archive-title">
+    <div class="section-head">
+      <p class="eyebrow">Предыдущие сборки</p>
+      <h2 id="archive-title">Архив обновлений</h2>
+      <p class="muted">Эти патчи подходят для указанных базовых сборок и ведут до 372. Для перехода на 374 нужна полная сборка.</p>
+    </div>
+    <ul class="timeline patch-list" id="patch-list"></ul>
+  </section>
+
+  <section class="wrap section info-grid" id="report">
+    <div class="section-head"><p class="eyebrow">Обратная связь</p><h2>Сообщить об ошибке</h2><p id="form-intro" class="muted">В превью форма сохраняет отчёт в файл. Его можно передать разработчику отдельно.</p></div>
+    <form id="bug-form">
+      <div class="fields">
+        <label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>Android</option><option>Windows</option></select></label>
+        <label>Версия и сборка<input name="version" placeholder="Например, 1.5 (374)" maxlength="80" required></label>
+      </div>
+      <label>Режим или локация<input name="context" maxlength="160" placeholder="Например, «История Скифа», Залесье"></label>
+      <label>Что произошло<textarea name="problem" rows="4" maxlength="3000" required></textarea></label>
+      <label>Как повторить<textarea name="steps" rows="3" maxlength="3000"></textarea></label>
+      <button class="button" type="submit">Сохранить отчёт</button>
+      <p class="form-status" role="status" id="form-status"></p>
+    </form>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><a class="brand" href="#top"><img class="brand-icon" src="assets/dgs-icon.png" alt="" width="30" height="30">D.G.S.</a><span>Dead Ground: Shadows</span><a id="telegram-link" hidden>Официальный Telegram</a><a href="#report">Сообщить об ошибке</a></div></footer>
+</body>
+</html>
