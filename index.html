@@ -32,7 +32,7 @@
       <p class="hero-copy">Тактическая игра с видом сверху. Веди отряд через Зону, ищи артефакты и сражайся за контроль над территориями.</p>
       <div class="actions"><a class="button" href="#download">Скачать игру</a><a class="button button-outline" href="#gallery">Открыть галерею</a></div>
     </div>
-    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">1.5 (380)</span></span><span id="hero-caption"></span></div>
+    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">1.5 (381)</span></span><span id="hero-caption"></span></div>
   </section>
 
   <section class="wrap section" id="game">
@@ -101,13 +101,13 @@
 
   <section class="section section-band" id="download">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Ссылки на файлы ожидают согласования.</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>SHA-256 полной сборки 379</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.380/DGS_1_5_380_SHA256.txt">SHA-256 патча 380</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
+      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Ссылки на файлы ожидают согласования.</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>SHA-256 сборок и патча 381</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.381">GitHub Releases</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
       <div class="download-grid" id="downloads"></div>
       <div class="install" id="install">
         <h3>Установка и обновление</h3>
         <details open><summary>Android</summary><p>Открой APK на устройстве. Если Android запросит разрешение на установку из этого источника, выдай его приложению, из которого открываешь APK. Для обновления поверх установленной игры нужна сборка с той же подписью.</p></details>
         <details><summary>Windows</summary><p>Распакуй архив целиком в отдельную папку и запусти DGS.exe. Оставь DGS.pck и библиотеку Fusion рядом с программой. Перед переустановкой или переносом сделай копию папки DeadGroundShadows из %APPDATA%.</p></details>
-        <details><summary>Накопительный патч</summary><p>Сверь базовую сборку в меню «Обновления» с указанием на патче. Для патча 380 нужна полная сборка 1.5 (379) для Android или Windows. Открой «Обновления → Выбрать файл патча», выбери .dgspatch, проверь версию и описание, установи и перезапусти игру. В меню полная база останется 379, текущая сборка станет 380.</p></details>
+        <details><summary>Накопительный патч</summary><p>Для патча 381 нужна полная база 379, с патчем 380 или без него. Открой «Обновления → Выбрать файл патча», выбери .dgspatch, проверь версию и описание, установи и перезапусти игру. В меню полная база останется 379, текущая сборка станет 381. Если скачал полную 381, этот патч не нужен.</p></details>
       </div>
     </div>
   </section>
@@ -116,7 +116,7 @@
     <div class="section-head">
       <p class="eyebrow">Предыдущие сборки</p>
       <h2 id="archive-title">Архив обновлений</h2>
-      <p class="muted">Здесь сохранены предыдущие патчи. Для каждого нужна его полная базовая сборка. Актуальный патч 379 → 380 доступен в разделе «Скачать».</p>
+      <p class="muted">Здесь сохранены предыдущие патчи. Для каждого нужна его полная базовая сборка. Актуальный патч 379 → 381 доступен в разделе «Скачать». <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.380">Патч 380</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.379">полные сборки 379</a> сохранены в GitHub Releases.</p>
     </div>
     <ul class="timeline patch-list" id="patch-list"></ul>
   </section>
@@ -126,7 +126,7 @@
     <form id="bug-form">
       <div class="fields">
         <label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>Android</option><option>Windows</option></select></label>
-        <label>Версия и сборка<input name="version" placeholder="Например, 1.5 (380)" maxlength="80" required></label>
+        <label>Версия и сборка<input name="version" placeholder="Например, 1.5 (381)" maxlength="80" required></label>
       </div>
       <label>Режим или локация<input name="context" maxlength="160" placeholder="Например, «История Скифа», Залесье"></label>
       <label>Что произошло<textarea name="problem" rows="4" maxlength="3000" required></textarea></label>
