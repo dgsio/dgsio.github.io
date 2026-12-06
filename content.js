@@ -136,6 +136,7 @@ window.DGS = {
   ],
   downloads: [
     {"title": "Android APK · 64 бита", "action": "Скачать Android APK", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 773299224, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_390_Android.apk", "note": "Полная 390. Android 7.0 или новее, ARM64. Игру перед обновлением не удаляй."},
+    {"title": "Android APK · 32 бита (ARMv7)", "action": "Скачать Android 32 бита", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 767736586, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390-armv7/DGS_1_5_390_Android_ARMv7.apk", "note": "Android 7.0 или новее, ARMv7, OpenGL ES 3.0. LAN и прямой IP доступны; комнат Photon нет."},
     {"title": "Windows x64 · полная сборка 390", "action": "Скачать Windows", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 621495103, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_390_Windows_x64.zip", "note": "Распакуй ZIP целиком и запусти DGS.exe."},
     {"title": "Накопительный патч 389 → 390", "action": "Скачать патч", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 687190, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_from389_build390.dgspatch", "note": "Для официальной полной базы 389. На полной 390 патч не нужен."}
   ],
