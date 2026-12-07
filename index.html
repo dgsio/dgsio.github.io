@@ -8,7 +8,7 @@
   <title>D.G.S. — Dead Ground: Shadows</title>
   <link rel="icon" href="assets/dgs-icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script defer src="content.js?v=427"></script>
+  <script defer src="content.js?v=431"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
       <p class="hero-copy">Тактическая игра с видом сверху. Веди отряд через Зону, ищи артефакты и сражайся за контроль над территориями.</p>
       <div class="actions"><a class="button" href="#download">Скачать игру</a><a class="button button-outline" href="#gallery">Открыть галерею</a></div>
     </div>
-    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">1.5 (385)</span></span><span id="hero-caption"></span></div>
+    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">1.5 (431)</span></span><span id="hero-caption"></span></div>
   </section>
 
   <section class="wrap section" id="game">
@@ -95,19 +95,51 @@
     </div>
     <div id="news">
       <div class="section-head"><p class="eyebrow">История обновлений</p><h2>Журнал версий</h2></div>
+      <details class="release-notes"><summary>1.5 (431): все изменения после 422</summary>
+        <h3>Управление и интерфейс</h3>
+        <ul>
+          <li>Один тап снова отправляет отряд к точке. Зум двумя пальцами не отдаёт приказ, а «К отряду» возвращает камеру. Прежняя схема управления остаётся в настройках; новая раскладка не меняет управление DLC.</li>
+          <li>Меню «Действия» больше не дублирует кнопки панели. Пауза вынесена рядом с меню, надпись появляется сверху. Дым и растяжка доступны на панели отряда.</li>
+          <li>В рюкзаке увеличены шлемы и убрана лишняя прокрутка экипировки. В списках отрядов исправлено максимальное здоровье. Длинные сюжетные подписи больше не перекрывают панель бойцов.</li>
+        </ul>
+        <h3>Бой и тактика</h3>
+        <ul>
+          <li>Пунктирный круг показывает реальную дальность оружия только у выбранного своего отряда. При снятии выделения он исчезает. Круги захвата и аномалий не изменились.</li>
+          <li>Отряды открывают огонь, как только есть цель в пределах дальности и открытая линия огня. Исправлены выстрелы сквозь стены, разная дальность по направлениям и зацикливание при подходе к цели. Стрельба через открытые проходы и над водой сохранена.</li>
+          <li>Дым остаётся в месте броска, а не движется с отрядом. Через завесу сложнее обнаружить бойцов, и повторный бросок в то же место не списывает оплату снова.</li>
+          <li>После окончания «Обороны» отряд возвращается в «Бой». Перки улучшают спринт, оборону и стелс. Базовое время захвата точки увеличено на 50%.</li>
+        </ul>
+        <h3>Группировки и ИИ</h3>
+        <ul>
+          <li>Временный договор защищает точки обеих сторон, в том числе на фоновой карте, и сохраняется при переходе между локациями.</li>
+          <li>Исправлены случаи, когда группировки считали друг друга врагами только с одной стороны, в том числе у бандитов и «Осознания». Разведка и КПК больше не помечают своих и дружественных часовых как врагов. Свои часовые не мешают захвату.</li>
+          <li>В «Захвате Зоны» дополнительный отряд из двух бойцов стоит 5 000 ₽ и получает комплект своей группировки. Перепродажа выданного снаряжения не позволяет заработать на повторном найме. В «Выживании» игра поясняет, что отряды волн атакуют, но не захватывают точки.</li>
+          <li>Мутанты обходят воду, если есть путь по суше. Близкая, но недостижимая цель больше не мешает им выбрать доступного противника.</li>
+        </ul>
+        <h3>Медицина и привал</h3>
+        <ul>
+          <li>Медпункт позволяет отдельно остановить кровотечение, восстановить здоровье и вывести радиацию. Полоски здоровья сохранены. В онлайне каждая кнопка теперь применяет выбранную услугу.</li>
+          <li>У привала появился таймер. Еда автоматически расходуется порциями на бойцов. Водка снижает точность выпившего на 20% на 15 секунд.</li>
+        </ul>
+        <h3>Сохранения и режимы</h3>
+        <ul>
+          <li>Исправлен сбой сохранения в «Свободной экспедиции», который мог возникнуть при переходе фонового отряда из боя.</li>
+          <li>Кнопка «Продолжить» снова открывает сохранения «Арены» и «Контрактника». Восстановлены северные старты.</li>
+        </ul>
+      </details>
       <ol class="timeline" id="history-list"></ol>
     </div>
   </section>
 
   <section class="section section-band" id="download">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Ссылки на файлы ожидают согласования.</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>SHA-256: Android 64 бита, Windows и патч 390</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390-armv7/DGS_1_5_390_ARMv7_SHA256.txt">SHA-256: Android 32 бита</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.427/DGS_1_5_427_SHA256.txt">SHA-256: патч 427</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.427">GitHub Releases</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
+      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Ссылки на файлы ожидают согласования.</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>SHA-256: Android 64 бита, Windows и патч 390</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390-armv7/DGS_1_5_390_ARMv7_SHA256.txt">SHA-256: Android 32 бита</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.431/DGS_1_5_431_SHA256.txt">SHA-256: патч 431</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.431">GitHub Releases</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
       <div class="download-grid" id="downloads"></div>
       <div class="install" id="install">
         <h3>Установка и обновление</h3>
         <details open><summary>Android</summary><p>Открой APK на устройстве. Если Android запросит разрешение на установку из этого источника, выдай его приложению, из которого открываешь APK. Для обновления поверх установленной игры нужна сборка с той же подписью.</p></details>
         <details><summary>Windows</summary><p>Распакуй архив целиком в отдельную папку и запусти DGS.exe. Оставь DGS.pck и библиотеку Fusion рядом с программой. Перед переустановкой или переносом сделай копию папки DeadGroundShadows из %APPDATA%.</p></details>
-        <details><summary>Накопительный патч</summary><p>Патч 427 ставится на официальные полные базы 389 и 390. На Android 32 бита нужна полная база 390 ARMv7. Открой «Обновления → Выбрать файл патча», установи .dgspatch и перезапусти игру. Номер полной базы останется прежним, текущая сборка станет 427. Комплекты 389 доступны в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.389">выпуске 389</a>.</p></details>
+        <details><summary>Накопительный патч</summary><p>Для новой установки скачай полную 390 под свою платформу, затем установи накопительный патч 431. Если игра уже обновлена до 422–430 на совместимой базе, промежуточные патчи не нужны. Открой «Обновления → Выбрать файл патча», выбери .dgspatch и перезапусти игру. На Android 32 бита нужна полная 390 ARMv7. Патч рассчитан также на официальную базу 389; для чистой установки рекомендована 390. Комплекты 389 доступны в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.389">выпуске 389</a>.</p></details>
       </div>
     </div>
   </section>
@@ -116,7 +148,7 @@
     <div class="section-head">
       <p class="eyebrow">Предыдущие сборки</p>
       <h2 id="archive-title">Архив обновлений</h2>
-      <p class="muted">Здесь сохранены предыдущие патчи. Для каждого нужна его полная базовая сборка. Актуальный патч 389 / 390 → 427 доступен в разделе «Скачать». <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.422">Патч 422</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.420">патч 420</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.417">патч 417</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.415">патч 415</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.410">Патч 410</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.408">Патч 408</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.405">патч 405</a> сохранены в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.404">Патч 404</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.403">Патч 403</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.402">Патч 402</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.399">Патч 399</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.397">Патч 397</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.391">патч 391</a> сохранены в архиве GitHub. Предыдущий патч 389 → 390 находится в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.390">выпуске 390</a>. Для полных баз 381 и 385 предыдущий патч доступен в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.389">выпуске 389</a>. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.385">Выпуск 385</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.384">Выпуск 384</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.383">Выпуск 383</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.381">Выпуск 381</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.380">Патч 380</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.379">полные сборки 379</a> сохранены в GitHub Releases.</p>
+      <p class="muted">Здесь сохранены предыдущие патчи. Для каждого нужна его полная базовая сборка. Актуальный патч 431 доступен в разделе «Скачать». <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.427">Патч 427</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.422">патч 422</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.420">патч 420</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.417">патч 417</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.415">патч 415</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.410">Патч 410</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.408">Патч 408</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.405">патч 405</a> сохранены в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.404">Патч 404</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.403">Патч 403</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.402">Патч 402</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.399">Патч 399</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.397">Патч 397</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.391">патч 391</a> сохранены в архиве GitHub. Предыдущий патч 389 → 390 находится в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.390">выпуске 390</a>. Для полных баз 381 и 385 предыдущий патч доступен в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.389">выпуске 389</a>. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.385">Выпуск 385</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.384">Выпуск 384</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.383">Выпуск 383</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.381">Выпуск 381</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.380">Патч 380</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.379">полные сборки 379</a> сохранены в GitHub Releases.</p>
     </div>
     <ul class="timeline patch-list" id="patch-list"></ul>
   </section>
