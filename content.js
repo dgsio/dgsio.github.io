@@ -1,5 +1,5 @@
 window.DGS = {
-  build: "2.0 (526)",
+  build: "2.0 (533)",
   modeGroups: [
     { title: "Сюжетные кампании", modes: [
       ["Тень Чернобыля", "Начни на Кордоне и пройди историю Меченого. Выполняй сюжетные задания, торгуй и открывай переходы между локациями."],
@@ -120,6 +120,7 @@ window.DGS = {
     ["Windows", "Сборка для Windows x64. Проверенных минимальных требований к версии Windows, видеокарте и оперативной памяти пока нет."]
   ],
   history: [
+    ["2.0 (533)", "2026-12-11", "Найм учитывает экипировку бойца. Улучшены Выживание, торговля, управление отрядами и карта."],
     ["2.0 (526)", "2026-12-11", "Совместные переходы отрядов, лёгкое и сильное кровотечение, бросок гранаты одним нажатием и обновлённое начало Выживания."],
     ["2.0 (515)", "2026-12-11", "Свободное движение отрядов, скорость по типу брони, обновлённые аномалии и атаки мутантов. Поиск артефактов больше не срывается из-за далёкого врага."],
     ["1.5 (446)", "2026-12-09", "Пересчитаны цены 12 моделей оружия и защита научных костюмов и экзокостюмов. В классических режимах у Отшельника одна карточка на модель брони или шлема. Включены остальные изменения после 438."],
@@ -159,8 +160,8 @@ window.DGS = {
     {"title": "Android APK · 64 бита", "action": "Скачать Android APK", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 773299224, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_390_Android.apk", "note": "Полная 390. Android 7.0 или новее, ARM64. Игру перед обновлением не удаляй."},
     {"title": "Android APK · 32 бита (ARMv7)", "action": "Скачать Android 32 бита", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 767736586, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390-armv7/DGS_1_5_390_Android_ARMv7.apk", "note": "Android 7.0 или новее, ARMv7, OpenGL ES 3.0. LAN и прямой IP доступны; комнат Photon нет."},
     {"title": "Windows x64 · полная сборка 390", "action": "Скачать Windows", "version": "1.5 (390)", "date": "2026-12-06", "bytes": 621495103, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_390_Windows_x64.zip", "note": "Распакуй ZIP целиком и запусти DGS.exe."},
-    {"title": "Накопительный патч 526 · Universal", "action": "Скачать патч 526 Universal", "version": "2.0 (526)", "date": "2026-12-11", "bytes": 13975907, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.526/DGS_2_0_526_Cumulative.dgspatch", "note": "Для Windows и Android 64 бита. Рекомендуемая полная база: 390."},
-    {"title": "Накопительный патч 526 · ARMv7", "action": "Скачать патч 526 ARMv7", "version": "2.0 (526)", "date": "2026-12-11", "bytes": 13910964, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.526/DGS_2_0_526_Cumulative_armv7.dgspatch", "note": "Только для Android 32 бита. Нужна полная сборка 390 ARMv7."}
+    {"title": "Накопительный патч 533 · Universal", "action": "Скачать патч 533 Universal", "version": "2.0 (533)", "date": "2026-12-11", "bytes": 14025668, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.533/DGS_2_0_533_Cumulative.dgspatch", "note": "Для Windows и Android 64 бита. Рекомендуемая полная база: 390."},
+    {"title": "Накопительный патч 533 · ARMv7", "action": "Скачать патч 533 ARMv7", "version": "2.0 (533)", "date": "2026-12-11", "bytes": 13965077, "url": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.533/DGS_2_0_533_Cumulative_armv7.dgspatch", "note": "Только для Android 32 бита. Нужна полная сборка 390 ARMv7."}
   ],
   checksumsUrl: "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v1.5.390/DGS_1_5_390_SHA256.txt",
   archive: [
