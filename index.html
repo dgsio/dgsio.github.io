@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/dgs-icon.png"><link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="brand.webp" as="image"><link rel="stylesheet" href="style.css?v=live1">
 <link rel="stylesheet" href="living.css?v=2">
-<script defer src="content.js?v=721camp"></script><script defer src="app.js?v=smart2"></script><script defer src="atmosphere.js?v=2"></script>
+<script defer src="content.js?v=721camp"></script><script defer src="app.js?v=report1"></script><script defer src="atmosphere.js?v=2"></script>
 <script defer src="sound.js?v=2"></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
@@ -75,15 +75,16 @@
 <dialog id="download" aria-labelledby="download-title"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><div class="kicker">Dead Ground: Shadows</div><h2 id="download-title">Скачать игру</h2><div id="downloads"></div><p id="choice"></p><div class="aux"><a href="archive.html#install">Как установить</a><a href="archive.html">Архив версий</a></div></dialog>
 <dialog id="trailer" aria-label="Сигнал — атмосферный тизер D.G.S."><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="signal-v7.webp" src="signal-v8.mp4"></video><p>Сигнал &nbsp; / &nbsp; Кинематографический тизер D.G.S.</p></dialog>
 <dialog id="viewer" aria-label="Просмотр скриншотов"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><div class="stage"><img alt=""></div><div class="viewer-foot"><button class="prev" aria-label="Предыдущий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><span id="caption" aria-live="polite"></span><button class="next" aria-label="Следующий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="scale" aria-label="Масштаб кадра">100%</button></div></dialog>
-<dialog id="report" aria-labelledby="report-name"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><h2 id="report-name">Сообщить об ошибке</h2><p id="form-intro">Сохрани отчёт в файл и передай его разработчику. Форма ничего не отправляет автоматически.</p><form id="bug-form">
+<dialog id="report" aria-labelledby="report-name"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><h2 id="report-name">Сообщить об ошибке</h2><p id="form-intro">Команда D.G.S. получит отчёт в закрытом журнале GitHub через Supabase. Удали личные данные и пароли из текста и вложений.</p><form id="bug-form">
       <div class="fields">
         <label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>Android</option><option>Windows</option></select></label>
         <label>Версия и сборка<input name="version" placeholder="Например, 2.2 (721)" maxlength="80" required></label>
       </div>
-      <label>Режим или локация<input name="context" maxlength="160" placeholder="Например, «История Скифа», Залесье"></label>
+      <label>Категория<select name="category"><option>Игровой процесс</option><option>Вылет</option><option>Сохранения</option><option>Онлайн</option><option>Графика</option><option>Другое</option></select></label><label>Режим или локация<input name="context" maxlength="160" placeholder="Например, «История Скифа», Залесье"></label>
       <label>Что произошло<textarea name="problem" rows="4" maxlength="3000" required></textarea></label>
       <label>Как повторить<textarea name="steps" rows="3" maxlength="3000"></textarea></label>
-      <button class="button" type="submit">Сохранить отчёт</button>
-      <p class="form-status" role="status" id="form-status"></p>
+      <label>Скриншот до 12 МБ или журнал TXT / LOG до 96 КБ<input id="evidence" type="file" style="min-width:0;max-width:100%;font-size:14px" accept="image/jpeg,image/png,image/webp,.txt,.log"></label>
+<button class="button" type="submit">Отправить отчёт</button><button type="button" id="backup-report" hidden>Сохранить текст отчёта</button>
+      <p class="form-status" role="status" aria-live="polite" id="form-status"></p>
     </form></dialog>
 </body></html>

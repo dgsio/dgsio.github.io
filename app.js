@@ -193,7 +193,7 @@ function handleHash(){
 }
 addEventListener('hashchange',handleHash);handleHash();
 const form = byId("bug-form");
-const endpoint = safeWebUrl(data.reportEndpoint);
+const endpoint = 'https://dckhoeaveaikckwspbzv.supabase.co/functions/v1/dgs-reports';
 const submit = form.querySelector('button[type="submit"]');
 const status = byId("form-status");
 
@@ -214,43 +214,49 @@ function saveReport(report) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-if (endpoint) {
-  submit.textContent = "Отправить отчёт";
-  byId("form-intro").textContent = "Укажи версию игры и опиши, как повторить ошибку.";
+async function attachment(file){
+ if(!file?.size)return '';
+ if(file.size>12000000)throw Error('Выбери файл до 12 МБ.');
+ if(/\.(txt|log)$/i.test(file.name)){
+  if(file.size>96000)throw Error('Журнал должен быть до 96 КБ.');
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.includes(0))throw Error('Нужен текстовый журнал UTF-8.');
+  return 'data:text/plain;base64,'+btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(''));
+ }
+ if(!['image/jpeg','image/webp','image/png'].includes(file.type))throw Error('Подойдут JPG, PNG, WebP, TXT или LOG.');
+ const img=await createImageBitmap(file);
+ try{
+ const c=document.createElement('canvas'),s=Math.min(1,1600/Math.max(img.width,img.height));
+ c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ for(const q of [.84,.65,.45]){
+ const jpeg=c.toDataURL('image/jpeg',q);
+ if(jpeg.startsWith('data:image/jpeg;')&&jpeg.length<1050000)return jpeg;
+ }
+ throw Error('Уменьши скриншот.');
+ }finally{img.close()}
 }
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const report = Object.fromEntries(
-    Array.from(new FormData(form), ([key, value]) => [key, value.trim()])
-  );
-  if (!report.version || !report.problem) {
-    status.textContent = "Заполни версию и описание ошибки.";
-    form.elements[report.version ? "problem" : "version"].focus();
-    return;
-  }
-  report.createdAt = new Date().toISOString();
-  if (!endpoint) {
-    saveReport(report);
-    status.textContent = "Отчёт подготовлен. Проверь загрузки браузера.";
-    return;
-  }
-  submit.disabled = true;
-  status.textContent = "Отправляем отчёт…";
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      body: JSON.stringify(report),
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(10000)
-    });
-    if (!response.ok) throw new Error("Report rejected");
-    form.reset();
-    status.textContent = "Отчёт отправлен.";
-  } catch {
-    saveReport(report);
-    status.textContent = "Отправка не удалась. Копия отчёта подготовлена к скачиванию.";
-  } finally {
-    submit.disabled = false;
-  }
+const backup=byId('backup-report');
+const collect=()=>Object.fromEntries([...new FormData(form)].filter(([,v])=>typeof v==='string').map(([k,v])=>[k,v.trim()]));
+backup.onclick=()=>saveReport({...collect(),createdAt:new Date().toISOString()});
+form.addEventListener('input',()=>{status.textContent=''});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(submit.disabled)return;
+ const report=collect();
+ if(!report.version||!report.problem){status.textContent='Заполни версию и описание ошибки.';return}
+ submit.disabled=true;backup.hidden=true;
+ status.textContent='Подготовка…';
+ try{
+ try{report.attachment=await attachment(byId('evidence').files[0])}
+ catch(err){status.textContent=err.name==='Error'?err.message:'Не удалось прочитать файл.';return}
+ status.textContent='Отправляем…';
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report),signal:AbortSignal.timeout(30000)});
+ if(response.status===429){status.textContent='Лимит обращений. Попробуй позже.';backup.hidden=false;return}
+ const result=await response.json();
+ if(!response.ok||!Number.isSafeInteger(result.id))throw Error();
+ form.reset();form.elements.version.value=data.build;
+ status.textContent='Принято в обработку · DGS-'+result.id;
+ }catch{status.textContent='Не удалось подтвердить отправку. Повтори попытку или сохрани текст.';backup.hidden=false}
+ finally{submit.disabled=false}
 });
-
