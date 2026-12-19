@@ -175,6 +175,7 @@ window.DGS = {
     { title: "Накопительный патч 370 → 372", date: "2026-12-02", bytes: 479006, note: "Для полной базы 370." },
     { title: "Патч 371 → 372", date: "2026-12-02", bytes: 42085, note: "Для полной базы 371." }
   ],
-  telegramUrl: null,
+  telegramUrl: "https://t.me/+UvgNDP-9MthmOTIy",
   reportEndpoint: null
 };
+

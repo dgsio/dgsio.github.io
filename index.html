@@ -1,269 +1,64 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="D.G.S. — Dead Ground: Shadows. Режимы игры, дополнения, галерея и обновления для Android и Windows.">
-  <title>D.G.S. — Dead Ground: Shadows</title>
-  <link rel="icon" href="assets/dgs-icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="content.js?v=721"></script>
-  <script defer src="app.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">К содержанию</a>
-<header class="header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="D.G.S., главная"><img class="brand-icon" src="assets/dgs-icon.png" alt="" width="34" height="34"><span>D.G.S.</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
-    <nav id="nav" aria-label="Разделы сайта">
-      <a href="#game">Игра</a><a href="#modes">Режимы</a><a href="#dlc">Дополнения</a><a href="#gallery">Галерея</a><a href="#news">Обновления</a>
-    </nav>
-    <a class="button button-outline header-action" href="#download">Скачать</a>
-  </div>
-</header>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101110"><meta name="robots" content="noindex,nofollow">
+<title>D.G.S. — Dead Ground: Shadows</title>
+<meta name="description" content="Тактическая игра о выживании в Зоне. Режимы, скриншоты, новости и полные сборки D.G.S. для Android и Windows.">
+<link rel="icon" href="assets/dgs-icon.png"><link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="brand.webp" as="image"><link rel="stylesheet" href="style.css?v=camp8">
+<script defer src="content.js?v=721camp"></script><script defer src="app.js?v=camp8"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 28 24"><path d="M1 12h25M17 3l9 9-9 9"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4l9-1.3v8.5H1zm10.6-1.55L23 1v10.2H11.6zM1 12.8h9v8.5L1 20zm10.6 0H23V23l-11.4-1.5z"/></symbol>
+<symbol id="and" viewBox="0 0 24 24"><path d="M6.9 8.5 4.1 3.8M17 8.5l2.8-4.7" stroke-width="1.4" stroke-linecap="round"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 18.5a12 12 0 0 1 24 0zm6-4a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 1 0 0 2.4zm12 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 1 0 0 2.4z"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 3.3c.9-.3 1.5.2 1.3 1.5l-3.5 16c-.2 1.1-.9 1.3-1.8.8L10 15.9c-.8-.6-.6-1 .1-1.7l8-7c.4-.4.1-.6-.3-.3L7.6 13.4c-.5.3-1.1.4-1.7.2L1 12.1c-1.3-.4-1.3-1.1.3-1.7z"/></symbol></defs></svg>
+<a class="skip" href="#game">К описанию игры</a>
+<header><div class="bar"><a href="#top" class="brand" aria-label="D.G.S. — на главную"><img class="seal" width="48" height="48" src="assets/dgs-icon.png" alt=""><span class="game-name"><img src="brand.webp" alt="D.G.S."></span></a>
+<nav id="nav" aria-label="Разделы сайта"><a href="#top" class="active">Главная</a><a href="#game">Об игре</a><a href="#modes">Режимы</a><a href="#gallery">Медиа</a><a href="#news">Новости</a><a href="#community">Сообщество</a></nav>
+<button class="mini" data-open="download"><svg class="icon" aria-hidden="true"><use href="#dl"/></svg> Скачать</button>
+<button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span><span></span></button></div></header>
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="title">
-    <div class="hero-image" id="hero-image"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Превью сайта <span aria-hidden="true">/</span> Android и Windows</p>
-      <h1 id="title">DEAD GROUND<span>SHADOWS</span></h1>
-      <p class="hero-copy">Тактическая игра с видом сверху. Веди отряд через Зону, ищи артефакты и сражайся за контроль над территориями.</p>
-      <div class="actions"><a class="button" href="#download">Скачать игру</a><a class="button button-outline" href="#gallery">Открыть галерею</a></div>
-    </div>
-    <div class="wrap hero-foot"><span>D.G.S. <span class="sep">/</span> <span id="current-build">2.2 (721)</span></span><span id="hero-caption"></span></div>
-  </section>
-
-  <section class="wrap section" id="game">
-    <div class="section-head"><p class="eyebrow">Игровой процесс</p><h2>За периметром</h2></div>
-    <div class="mechanics">
-      <article><span class="feature-mark" aria-hidden="true">◎</span><h3>Разведка</h3><p>Прокладывай маршрут по карте в КПК, обходи аномалии и ищи артефакты с детектором.</p></article>
-      <article><span class="feature-mark" aria-hidden="true">◈</span><h3>Снаряжение</h3><p>Следи за весом рюкзака, пополняй запасы у торговцев и ремонтируй экипировку перед вылазкой.</p></article>
-      <article><span class="feature-mark" aria-hidden="true">⊕</span><h3>Выживание</h3><p>Ищи укрытие при выбросе. В «Истории Скифа» учитывай голод, жажду и усталость.</p></article>
-    </div>
-  </section>
-
-  <section class="section section-band" id="modes">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Режимы</p><h2>Выбери свою игру</h2></div>
-      <div class="mode-grid" id="mode-list"></div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="dlc">
-    <div class="section-head"><p class="eyebrow">Дополнения</p><h2>Дальше по Зоне</h2></div>
-    <div class="dlc-grid">
-      <article class="dlc" id="dlc-lands"><div><p class="eyebrow">DLC</p><h3>Новые земли</h3><p>Кампания на новых территориях, сюжет «Последний сигнал», бои на «Арене», операции «Контрактника» и волны противников в «Пустоши».</p></div></article>
-      <article class="dlc" id="dlc-skif"><div><p class="eyebrow">DLC</p><h3>История Скифа</h3><p>Кампания со стартом на Малой Зоне, своим КПК и механиками голода, жажды и сна. У дополнения есть собственный режим «Захват Зоны».</p></div></article>
-    </div>
-  </section>
-
-  <section class="section section-band" id="gallery">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Галерея</p><h2>Кадры из игры</h2></div>
-      <div class="gallery-grid" id="gallery-grid"></div>
-      <p class="muted" id="gallery-empty" hidden>Игровые скриншоты пока недоступны.</p>
-    </div>
-  </section>
-  <dialog id="viewer" aria-labelledby="viewer-caption">
-    <div class="viewer-toolbar">
-      <p id="viewer-caption"></p>
-      <button class="icon-button" id="viewer-close" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div class="viewer-stage" id="viewer-stage" tabindex="0" role="region" aria-label="Область просмотра кадра">
-      <div class="viewer-canvas"><img id="viewer-image" width="1600" height="900" alt=""></div>
-    </div>
-    <div class="viewer-controls">
-      <div class="viewer-buttons" role="group" aria-label="Переключение кадров">
-        <button class="icon-button" id="viewer-prev" type="button" aria-label="Предыдущий кадр">‹</button>
-        <span id="viewer-count" aria-live="polite"></span>
-        <button class="icon-button" id="viewer-next" type="button" aria-label="Следующий кадр">›</button>
-      </div>
-      <div class="viewer-buttons" role="group" aria-label="Масштаб кадра">
-        <button class="icon-button" id="viewer-smaller" type="button" aria-label="Уменьшить кадр" disabled>−</button>
-        <button class="icon-button" id="viewer-reset" type="button" aria-label="Сбросить масштаб" title="Сбросить масштаб">100%</button>
-        <button class="icon-button" id="viewer-larger" type="button" aria-label="Увеличить кадр">+</button>
-      </div>
-    </div>
-  </dialog>
-
-  <section class="wrap section info-grid">
-    <div id="requirements">
-      <div class="section-head"><p class="eyebrow">Совместимость</p><h2>Системные требования</h2></div>
-      <dl class="spec" id="requirements-list"></dl>
-    </div>
-    <div id="news">
-      <div class="section-head"><p class="eyebrow">История обновлений</p><h2>Журнал версий</h2></div>
-      <details class="release-notes" open><summary>2.2 (721) · Что нового</summary><ul><li>HD-детализация карт классики с переключателем в настройках.</li><li>«Выживание 2.0»: новые волны, специализации и адаптация обычных волн к отряду.</li><li>Свинцовый рюкзак экранирует артефакты внутри. Отряды обороняются на соседних локациях.</li><li>«Тёплый след»: с 25 декабря по 10 января включительно. В онлайне вход по нику; Android ARMv7 остаётся офлайн-версией.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (558) · Что нового</summary><ul><li>В онлайне обновлены лобби, окно тайников и контакты в КПК. Ник до 8 букв можно сменить в меню.</li><li>В классике обновлены костры и эффекты аномалий и выброса. Костёр и свет загораются на занятых базах.</li><li>На HUD видно, сколько очков перков можно потратить. В КПК указано, когда начисляется первое очко. Начисление не менялось.</li><li>Улучшена защита сохранений при обновлении.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (553) · Что нового</summary><ul><li>Исправлено движение отрядов в узких проходах и рядом с препятствиями. Бойцы по-прежнему движутся свободно, без принудительного строя.</li><li>Во «Выживании» отряды противника возвращаются к приказу волны после подбора трофеев.</li><li>В личной торговле исправлены кнопки покупки при крупном масштабе интерфейса.</li><li>Сюжетные субтитры перенесены вниз, длинные реплики разбиты на короткие фрагменты.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (538) · Тактика отрядов и повадки мутантов</summary><ul><li>В классических режимах добавлены DGS TACTIC-1 для отрядов и DGS INSTINCT-1 для мутантов. У мутантов разные повадки, а вражеские отряды могут менять позицию под огнём.</li><li>Свой отряд в режиме «Бой» может обойти ближнее препятствие, чтобы ответить на огонь. Ручные приказы сохраняют приоритет.</li><li>Добавлены случайные события в отряде: находки, мелкий ремонт и дезертирство. События и ИИ можно отключить в настройках.</li><li>Между выстрелами подствола своего отряда теперь 12 игровых секунд. Подходящий вражеский отряд с ветераном получает один заряд на весь отряд, но не на первых семи волнах «Выживания».</li><li>На Windows добавлены горячие клавиши и переназначение. КПК показывает, сколько опыта осталось до следующего уровня группировки.</li><li>Исправлено зависание задания «Охота на мутантов» без целей. DLC не изменены.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (533) · Цены найма и улучшения классики</summary><ul><li>Пересчитаны цены найма отдельных бойцов и платной подготовки во всех группировках классических режимов. Дорогие комплекты теперь учитываются по каталогу: элита бандитов со SPAS-12 и «Атаманом» в «Свободной экспедиции» стоит 152 700 ₽ вместо 39 100 ₽. Найм новичка бандитов остался 4 400 ₽, целого отряда — 5 000 ₽.</li><li>В «Выживании» мутанты выходят из логов, группировки приходят с переходов, а группы подходят не одновременно. На первых трёх волнах ренегаты не бросают гранаты.</li><li>Под огнём бойцы, которым не хватает дальности, могут немного сблизиться и открыть огонь. На двух проблемных берегах Болот снова работает стрельба через воду; здания и Бар не изменены.</li><li>Обычный удар псевдогиганта снижен с 90 до 60 до брони. Топот и химера не изменились. В итогах поражения указано, кто и какой атакой добил последнего бойца, если причина зафиксирована.</li><li>Спасённого бойца можно перевести в соседний свой отряд через вкладку «Бойцы». Значки отрядов и точек выровнены, а ходьба остаётся плавной даже без анимаций интерфейса.</li><li>Тап по обычной точке вблизи открывает карточку. Тап по дальней точке ведёт отряд к ней, если есть проход. Враги, услуги, сюжет, укрытия и переходы работают по-прежнему.</li><li>Исправлены обрезанные карточки брони. Удержание товара открывает его свойства и выбирает именно его для покупки. Повторный быстрый тап при покупке того же лекарства не пропадает.</li><li>Медик не предлагает платный вывод радиации, которая у всех бойцов отображается как ноль. За уровень даётся 1 очко перков; ранги стоят 1/2/3 очка. Пороги опыта прежние, перки доступны раньше.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (526) · Переходы отрядов и улучшения классики</summary><ul><li>Свои отряды у одного перехода теперь могут перейти вместе. Отряды, оставшиеся вдали, не перемещаются.</li><li>Лёгкое кровотечение отмечено зелёной каплей и проходит само. Красная капля означает, что нужен бинт.</li><li>Осколочная граната бросается одним нажатием. Если нет безопасной цели, граната не расходуется.</li><li>В новом «Выживании» на стартовой локации «Монолит» впервые приходит на 5-й, затем на 7-й волне. Уже начатые забеги идут по прежним правилам.</li><li>Бойцы реже дёргаются после остановки, значки мутантов больше не скачут при неизменном зуме, а обычные собаки атакуют только вблизи.</li><li>Улучшены передача снаряжения и детекторов между бойцами, торговля и читаемость большого интерфейса.</li></ul></details>
-      <details class="release-notes"><summary>2.0 (515) · Свободное движение и поиск артефактов</summary><ul><li>В классических режимах бойцы идут к общей цели каждый своим путём, без жёсткого строя. В узких проходах они могут идти цепочкой, а на открытом месте снова расходятся. Приближение камеры не меняет темп движения.</li><li>Лёгкая, средняя и тяжёлая броня по-разному влияют на скорость. На части бронежилетов мобильность можно улучшить у техника.</li><li>За артефактом идёт один разведчик, остальные ждут снаружи. Далёкие враги больше не срывают поиск. При реальной угрозе разведчик возвращается, а несобранные артефакты остаются в поле.</li><li>В классике появилась «Воронка», обновились эффекты гравитационной аномалии и специальных атак мутантов, а у ряда мутантов новые портреты.</li><li>Обновилось главное меню. Окно техника стало компактнее, а снаряжение можно отремонтировать одной кнопкой.</li></ul></details>
-      <details class="release-notes"><summary>1.5 (446) · Баланс снаряжения Отшельника</summary><ul><li>У Отшельника пересчитаны цены 12 моделей оружия. «Букет С-2» стоит 6 800 ₽, «Кувалда» — 33 000 ₽. У «Техасца» повышены дальность и урон выстрела.</li><li>Научные костюмы лучше сохраняют свою роль защиты от аномалий, а экзокостюмы — роль боевой брони. Снижены цены поздних научных комплектов.</li><li>Отшельник торгует ночью в классических режимах. Броня и шлемы доступны по одной карточке на модель.</li><li>Длинноствольное оружие занимает две ячейки в витрине. «Оборона» останавливает отряд, логова мутантов реагируют на приближение.</li></ul></details>
-      <details class="release-notes"><summary>1.5 (438) · HUD и передвижение отрядов</summary><ul><li>Отряды устойчивее держат строй на поворотах. Исправлены резкие рывки и пересечения траекторий при разворотах в тесноте.</li><li>Полевой интерфейс освобождает больше места на карте. Нижняя панель сворачивается до основных действий, а скорость игры и выбор отряда доступны в раскрывающейся верхней панели. Интерфейс обоих DLC сохранён.</li><li>Отряды лучше выбирают цели, по которым могут открыть огонь. Капитальные стены блокируют выстрелы, а через открытые проходы и над водой по-прежнему можно стрелять.</li></ul></details>
-      <details class="release-notes"><summary>1.5 (436) · Глобальная война</summary><ul><li>Пошаговое управление одной из семи группировок. На глобальной карте можно нанимать бойцов, разведывать территории, снабжать части и заключать договоры.</li><li>Доступны обучение «Первый приказ», свободная партия и «Коридор на север» с двумя развязками.</li><li>После финального хода или загрузки завершённой партии сразу открывается итог. После победы можно продолжить песочницу.</li></ul></details>
-      <details class="release-notes"><summary>1.5 (431): все изменения после 422</summary>
-        <h3>Управление и интерфейс</h3>
-        <ul>
-          <li>Один тап снова отправляет отряд к точке. Зум двумя пальцами не отдаёт приказ, а «К отряду» возвращает камеру. Прежняя схема управления остаётся в настройках; новая раскладка не меняет управление DLC.</li>
-          <li>Меню «Действия» больше не дублирует кнопки панели. Пауза вынесена рядом с меню, надпись появляется сверху. Дым и растяжка доступны на панели отряда.</li>
-          <li>В рюкзаке увеличены шлемы и убрана лишняя прокрутка экипировки. В списках отрядов исправлено максимальное здоровье. Длинные сюжетные подписи больше не перекрывают панель бойцов.</li>
-        </ul>
-        <h3>Бой и тактика</h3>
-        <ul>
-          <li>Пунктирный круг показывает реальную дальность оружия только у выбранного своего отряда. При снятии выделения он исчезает. Круги захвата и аномалий не изменились.</li>
-          <li>Отряды открывают огонь, как только есть цель в пределах дальности и открытая линия огня. Исправлены выстрелы сквозь стены, разная дальность по направлениям и зацикливание при подходе к цели. Стрельба через открытые проходы и над водой сохранена.</li>
-          <li>Дым остаётся в месте броска, а не движется с отрядом. Через завесу сложнее обнаружить бойцов, и повторный бросок в то же место не списывает оплату снова.</li>
-          <li>После окончания «Обороны» отряд возвращается в «Бой». Перки улучшают спринт, оборону и стелс. Базовое время захвата точки увеличено на 50%.</li>
-        </ul>
-        <h3>Группировки и ИИ</h3>
-        <ul>
-          <li>Временный договор защищает точки обеих сторон, в том числе на фоновой карте, и сохраняется при переходе между локациями.</li>
-          <li>Исправлены случаи, когда группировки считали друг друга врагами только с одной стороны, в том числе у бандитов и «Осознания». Разведка и КПК больше не помечают своих и дружественных часовых как врагов. Свои часовые не мешают захвату.</li>
-          <li>В «Захвате Зоны» дополнительный отряд из двух бойцов стоит 5 000 ₽ и получает комплект своей группировки. Перепродажа выданного снаряжения не позволяет заработать на повторном найме. В «Выживании» игра поясняет, что отряды волн атакуют, но не захватывают точки.</li>
-          <li>Мутанты обходят воду, если есть путь по суше. Близкая, но недостижимая цель больше не мешает им выбрать доступного противника.</li>
-        </ul>
-        <h3>Медицина и привал</h3>
-        <ul>
-          <li>Медпункт позволяет отдельно остановить кровотечение, восстановить здоровье и вывести радиацию. Полоски здоровья сохранены. В онлайне каждая кнопка теперь применяет выбранную услугу.</li>
-          <li>У привала появился таймер. Еда автоматически расходуется порциями на бойцов. Водка снижает точность выпившего на 20% на 15 секунд.</li>
-        </ul>
-        <h3>Сохранения и режимы</h3>
-        <ul>
-          <li>Исправлен сбой сохранения в «Свободной экспедиции», который мог возникнуть при переходе фонового отряда из боя.</li>
-          <li>Кнопка «Продолжить» снова открывает сохранения «Арены» и «Контрактника». Восстановлены северные старты.</li>
-        </ul>
-      </details>
-      <ol class="timeline" id="history-list"></ol>
-    </div>
-  </section>
-
-  <section class="section section-band" id="download">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Файлы игры</p><h2>Скачать D.G.S.</h2><p id="download-note" class="muted">Полные сборки 2.2 (721).</p><div class="download-links"><a id="download-checksums" class="archive-link" hidden>Контрольные суммы</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.721">GitHub Releases</a><a class="archive-link" href="#update-archive">Архив обновлений</a></div></div>
-      <div class="install" id="patch-690">
-        <h3>Обновление 2.2.690 · Локации и дипломатия в онлайне</h3>
-        <p>В одной комнате каждый игрок может выбрать свою стартовую локацию из 19 карт классики и переходить между ними независимо от остальных. Общая карта осталась отдельным режимом совместимости.</p>
-        <p>Во вкладке «Фракции» игроки могут предложить и принять перемирие. Пока оно действует, стороны не атакуют друг друга и не захватывают точки друг друга. Переход на другую карту его не сбрасывает, таймера нет, отменить соглашение может любая сторона.</p>
-        <p>В онлайне появились автолечение и автобинт. Гарнизоны защищают базы и пополняются, карта открыта без затемнения тумана войны. Погода и видимость в бою не менялись. В ручной экспорт диагностики добавлены события подключения, обрыва и восстановления.</p>
-        <p>В каждой аномалии в онлайне теперь не больше одного общего артефакта. Сильные встречаются реже, а детекторы находят артефакты соответствующего класса, как в классике.</p>
-        <p>Исправлена продажа сгруппированного снаряжения в классических режимах: «Стопка» учитывает доступные экземпляры и их собственные цены.</p>
-        <p>В меню «Обновления» выберите «Проверить обновления». Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.690/DGS_2_2_690_from558.dgspatch">Скачать накопительный патч 2.2.690</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.690">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.690/SHA256SUMS_2_2_690.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-689">
-        <h3>Обновление 2.2.689 · Онлайн и интерфейс</h3>
-        <p>Одинаковые стартовые комплекты у хоста и гостей, управление полевыми отрядами своей группировки, местные подкрепления. Чат поверх лобби и сохранение эффектов выстрелов у гостя.</p>
-        <p>Исправлено окно двух типов тайников и оба направления сортировки цен. На карте одна кнопка «Улучшить», а нашивка уже улучшенной точки показывает по одной зелёной галочке на каждое установленное улучшение.</p>
-        <p>В меню «Обновления» выберите «Проверить обновления». Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.689/DGS_2_2_689_from558.dgspatch">Скачать накопительный патч 2.2.689</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.689">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.689/SHA256SUMS_2_2_689.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-688">
-        <h3>Обновление 2.2.688 · Онлайн</h3>
-        <p>Обновлены список комнат, повторное подключение и общий переход после выхода игрока без отряда. Первый вход даёт четырёх бойцов и детектор «Медведь».</p>
-        <p>Добавлены чат и общие приказы отрядам. Интерфейс медика, техника и торговца приведён к «Свободной компании», цены и карточки снаряжения сверены с классикой.</p>
-        <p>В меню «Обновления» выберите «Проверить обновления». Со сборки 682 игра скачает около 1,1 МБ. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.688/DGS_2_2_688_from558.dgspatch">Скачать накопительный патч 2.2.688</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.688">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.688/SHA256SUMS_2_2_688.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-682">
-        <h3>Обновление 2.2.682 · Позывной и озвучка «Петли»</h3>
-        <p>В «Проводнике» нажмите карандаш рядом с позывным в «Моей книжке» и введите своё имя. Его можно сменить в уже начатом забеге, не теряя звание, ходки, деньги и снаряжение.</p>
-        <p>В «Петле» сюжетные реплики при старте игры и нового витка звучат и при выключенных фоновых репликах НПС. Настройки громкости работают как прежде.</p>
-        <p>Из 2.2.680 игровой обновлятор скачает около 68 КБ. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.682/DGS_2_2_682_from558.dgspatch">Скачать накопительный патч 2.2.682</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.682">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.682/SHA256SUMS_2_2_682.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-680">
-        <h3>Обновление 2.2.680 · Цены брони и шлемов</h3>
-        <p>В «Проводнике» и «Петле» после перехода или загрузки дорогая броня и шлемы больше не возвращаются к старым заниженным ценам. Покупка, выкуп и справочная цена используют актуальную оценку классики. Ранее купленное снаряжение и баланс сохранений не меняются.</p>
-        <p>Из 2.2.679 игровой обновлятор скачает около 88 КБ. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.680/DGS_2_2_680_from558.dgspatch">Скачать накопительный патч 2.2.680</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.680">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.680/SHA256SUMS_2_2_680.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-679">
-        <h3>Обновление 2.2.679 · Детекторы и пауза на ПК</h3>
-        <p>В «Проводнике» детекторы у торговцев открываются по званию за выполненные заказы, а не по боевому уровню. В «Петле» все пять моделей доступны у обычных торговцев без порога.</p>
-        <p>На ПК в обоих режимах пробел ставит игру на паузу и снимает её. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.679/DGS_2_2_679_from558.dgspatch">Скачать накопительный патч 2.2.679</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.679">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.679/SHA256SUMS_2_2_679.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-678">
-        <h3>Обновление 2.2.678 · Окна и полевые механики классики</h3>
-        <p>В «Проводнике» и «Петле» теперь утверждённые окна свойств, энциклопедии и медпункта. Исправлены крестики в полевых окнах, визуальный выброс, взаимодействие с тайниками, бросок гранаты и отображение радиации артефактов.</p>
-        <p>Энергетик даёт +15% к скорости вне спринта, «Геркулес» +30%. С 2.2.675 обновлятор скачает около 756 КБ. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.678/DGS_2_2_678_from558.dgspatch">Скачать накопительный патч 2.2.678</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.678">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.678/SHA256SUMS_2_2_678.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-675">
-        <h3>Обновление 2.2.675 · Скорость «Геркулеса»</h3>
-        <p>В классических режимах «Геркулес» даёт +30% к скорости вне спринта вместо +75%. В спринте дополнительного разгона больше нет. Длительность и сброс отката спринта прежние.</p>
-        <p>С 2.2.674 игра скачает около 298 КБ. Переустанавливать базу 558 не нужно.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.675/DGS_2_2_675_from558.dgspatch">Скачать накопительный патч 2.2.675</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.675">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.675/SHA256SUMS_2_2_675.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-674">
-        <h3>Обновление 2.2.674 · Доступ к снаряжению</h3>
-        <p>В «Проводнике» оружие, броня и шлемы открываются по званиям за выполненные заказы. На карточке видно нужное звание и сколько заказов осталось.</p>
-        <p>В «Петле» у покупок больше нет требования боевого уровня. Цены и ассортимент не изменились.</p>
-        <p>Сборки 671 и 673 через меню «Обновления» скачивают только изменения. Для остальных совместимых сборок доступен один накопительный патч на базе 558.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.674/DGS_2_2_674_from558.dgspatch">Скачать накопительный патч 2.2.674</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.674">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.674/SHA256SUMS_2_2_674.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-673">
-        <h3>Обновление 2.2.673 · Портрет эха в «Петле»</h3>
-        <p>Эхо прошлых витков теперь видно на карте как полупрозрачную иконку бойца с номером. Поведение эха не менялось.</p>
-        <p>В меню «Обновления» сборка 671 скачает только изменения (около 33 КБ). Со старых совместимых версий игра предложит один накопительный патч, без перехода через промежуточные версии.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.673/DGS_2_2_673_from558.dgspatch">Скачать накопительный патч 2.2.673</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.673">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.673/SHA256SUMS_2_2_673.txt">Контрольные суммы</a></div>
-      </div>
-      <div class="install" id="patch-671">
-        <h3>Обновление 2.2.671 · Петля и новый Smart Update</h3>
-        <p>Новый режим «Петля» с шестью концовками, русской актёрской озвучкой, убежищем и классическими окнами торговли и мастерской.</p>
-        <p>В «Выживании» исправлен зачёт трёх оборон, обновлены фигурки и правила экипировки, а Отшельник путешествует по картам классики. «Глобальная война» и DLC не менялись.</p>
-        <p>2.2.671 ставится поверх имеющейся базы 558. Это переходный накопительный патч: со следующих обновлений, когда есть пакет под вашу версию, игра сможет скачивать только изменения.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.671/DGS_2_2_671_from558.dgspatch">Скачать патч 2.2.671</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.671">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.671/SHA256SUMS_2_2_671.txt">Контрольные суммы патча</a></div>
-      </div>
-      <div class="install" id="patch-664">
-        <h3>Обновление 2.2.664 · Проводник</h3>
-        <p>В «Проводнике» появился поиск артефактов во время сопровождения: группа ждёт снаружи, проводник ищет один. В обычных аномалиях 1–2 артефакта, запас возвращается после выброса. У торговца пять детекторов.</p>
-        <p>Тайники, поиск и обыск тел открываются в классических окнах. При включённом автолуте вещи с тела подбираются при подходе; при выключенном их можно забрать вручную.</p>
-        <p>Подписанный накопительный патч для Android и Windows на базе 2.0.558. В игре открой «Обновления» и нажми «Проверить обновления» или выбери скачанный файл <code>.dgspatch</code>. Если игра ещё не установлена, сначала скачай полную сборку ниже.</p>
-        <div class="download-links"><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.664/DGS_2_2_664_from558.dgspatch">Скачать патч 2.2.664</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.664">Что нового</a><a class="archive-link" href="https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.664/SHA256SUMS_2_2_664.txt">Контрольные суммы патча</a></div>
-      </div>
-      <p class="muted" id="patch-662"><a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.662">Предыдущий релиз 2.2.662</a></p>
-      <p class="muted" id="patch-658"><a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.658">Предыдущий релиз 2.2.658</a></p>
-      <p class="muted" id="patch-657"><a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.657">Предыдущий релиз 2.2.657</a></p>
-      <p class="muted" id="patch-651"><a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.651">Предыдущий релиз 2.2.651</a></p>
-      <div class="download-grid" id="downloads"></div>
-      <div class="install" id="install">
-        <h3>Установка и обновление</h3>
-        <details open><summary>Android</summary><p>Открой APK на устройстве. Если Android запросит разрешение на установку из этого источника, выдай его приложению, из которого открываешь APK. Для обновления поверх установленной игры нужна сборка с той же подписью.</p></details>
-        <details><summary>Windows</summary><p>Распакуй архив целиком в отдельную папку и запусти DGS.exe. Оставь DGS.pck и библиотеку Fusion рядом с программой. Перед переустановкой или переносом сделай копию папки DeadGroundShadows из %APPDATA%.</p></details>
-        <details><summary>Переход с предыдущей версии</summary><p>Чтобы перейти на 558 с 553 или более ранней версии, скачай полную сборку для своей платформы. На Android не удаляй старую игру перед установкой обновления. Перед обновлением сделай резервную копию сохранений.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="update-archive" aria-labelledby="archive-title">
-    <div class="section-head">
-      <p class="eyebrow">Предыдущие сборки</p>
-      <h2 id="archive-title">Архив обновлений</h2>
-      <p class="muted">Здесь сохранены предыдущие патчи. Для каждого нужна его полная базовая сборка. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.553">Полные сборки и патч 553</a> сохранены в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.538">Патч 538</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.533">Патч 533</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.526">Патч 526</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v2.0.515">Патч 515</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.446">Патч 446</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.438">Патч 438</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.436">Патч 436</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.431">Патч 431</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.427">Патч 427</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.422">патч 422</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.420">патч 420</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.417">патч 417</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.415">патч 415</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.410">Патч 410</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.408">Патч 408</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.405">патч 405</a> сохранены в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.404">Патч 404</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.403">Патч 403</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.402">Патч 402</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.399">Патч 399</a> сохранён в GitHub Releases. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.397">Патч 397</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.391">патч 391</a> сохранены в архиве GitHub. Предыдущий патч 389 → 390 находится в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.390">выпуске 390</a>. Для полных баз 381 и 385 предыдущий патч доступен в <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.389">выпуске 389</a>. <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.385">Выпуск 385</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.384">Выпуск 384</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.383">Выпуск 383</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.381">Выпуск 381</a>, <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.380">Патч 380</a> и <a href="https://github.com/viktor005675600-ops/dgs-releases/releases/tag/v1.5.379">полные сборки 379</a> сохранены в GitHub Releases.</p>
-    </div>
-    <ul class="timeline patch-list" id="patch-list"></ul>
-  </section>
-
-  <section class="wrap section info-grid" id="report">
-    <div class="section-head"><p class="eyebrow">Обратная связь</p><h2>Сообщить об ошибке</h2><p id="form-intro" class="muted">В превью форма сохраняет отчёт в файл. Его можно передать разработчику отдельно.</p></div>
-    <form id="bug-form">
+<section id="top" class="hero">
+<div class="land" aria-hidden="true"><picture><source media="(max-width:680px)" srcset="fire-s.webp"><img fetchpriority="high" src="fire.webp" alt=""></picture></div>
+<div class="embers" aria-hidden="true"></div>
+<div class="hero-copy"><h1><img class="logo" src="brand.webp" fetchpriority="high" style="aspect-ratio:856/350" alt="D.G.S. — Dead Ground: Shadows"></h1>
+<p>Веди отряд через Зону, ищи артефакты и&nbsp;сражайся за&nbsp;территории в&nbsp;тактической игре с&nbsp;видом сверху.</p>
+<div class="actions"><button class="button" data-open="download"><svg class="icon" aria-hidden="true"><use href="#dl"/></svg> Скачать игру</button><button class="watch" data-open="trailer"><span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Смотреть тизер</button></div>
+</div>
+<div class="footline"><div class="switch"><button aria-label="Предыдущая обложка" class="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><b aria-live="polite">01</b><span><i></i></span>03<button aria-label="Следующая обложка" class="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<a class="down" href="#game" aria-label="Подробнее об игре"><svg viewBox="0 0 36 36"><path d="M5 10l13 9 13-9M5 17l13 9 13-9"/></svg></a>
+<button class="platforms" data-open="download" aria-label="Версия игры, скачать для Windows и Android"><span>Версия <span data-build></span></span><svg class="icon" aria-hidden="true"><use href="#win"/></svg> <svg class="icon" aria-hidden="true"><use href="#and"/></svg></button></div></section>
+<section id="game" class="wrap split"><div><div class="kicker">Об игре</div><h2>За периметром</h2>
+<p>На Кордоне у костра ещё можно перевести дух. Дальше каждый переход придётся планировать. Сверься с картой в КПК, проверь патроны и реши, кого взять в отряд.</p><p>Детектор ведёт прямо в аномалию. Рискнёшь ради артефакта или успеешь вывести людей до выброса?</p>
+<a class="textlink" href="#modes">Выбрать режим <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<figure><button class="shot" data-shot="0"><img loading="lazy" src="assets/gallery/cordon.webp" alt="Открыть игровой кадр с Кордона"><span>＋</span></button><figcaption>Кордон &nbsp; / &nbsp; Тень Чернобыля</figcaption></figure></section>
+<section id="modes" class="modes"><div class="wrap"><div class="kicker">Игровые режимы</div><h2>Свой путь в Зоне</h2><div class="tabs" id="mode-tabs"></div><div id="stories" aria-live="polite"></div></div></section>
+<section id="gallery" class="wrap"><div class="kicker">Медиа</div><h2>Скриншоты и трейлеры</h2>
+<div class="feature"><button class="movie" data-open="trailer"><span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><strong>Сигнал</strong><small>Тизер D.G.S. &nbsp; / &nbsp; 0:26</small></button><div id="photos"></div></div>
+<button class="textlink" id="all">Все скриншоты <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></section>
+<section id="news" class="wrap"><div class="kicker">Новости и обновления</div><h2>Вести из Зоны</h2><div id="latest"></div>
+<a class="textlink" href="archive.html">Все версии и патчи <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
+<section id="community"><div class="wrap"><div class="kicker">Сообщество</div><h2>У костра</h2><p>Покажи свой маршрут, найди напарников для сетевой игры и обсуди обновления с другими игроками D.G.S.</p>
+<a class="button" id="telegram-link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg> Наш Telegram</a>
+<button class="report-button" data-open="report">Сообщить об ошибке</button>
+</div></section></main>
+<footer class="bar"><a class="brand" href="#top"><img class="seal" width="48" height="48" src="assets/dgs-icon.png" alt=""><span class="game-name"><img src="brand.webp" alt="D.G.S."></span></a><a href="archive.html#install">Установка и требования</a><a href="archive.html">Архив версий</a><button data-open="download">Скачать игру</button></footer>
+<dialog id="download" aria-labelledby="download-title"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><div class="kicker">Dead Ground: Shadows</div><h2 id="download-title">Скачать игру</h2><div id="downloads"></div><p id="choice"></p><div class="aux"><a href="archive.html#install">Как установить</a><a href="archive.html">Архив версий</a></div></dialog>
+<dialog id="trailer" aria-label="Сигнал — атмосферный тизер D.G.S."><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="signal-v7.webp" src="signal-v8.mp4"></video><p>Сигнал &nbsp; / &nbsp; Кинематографический тизер D.G.S.</p></dialog>
+<dialog id="viewer" aria-label="Просмотр скриншотов"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><div class="stage"><img alt=""></div><div class="viewer-foot"><button class="prev" aria-label="Предыдущий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><span id="caption" aria-live="polite"></span><button class="next" aria-label="Следующий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="scale" aria-label="Масштаб кадра">100%</button></div></dialog>
+<dialog id="report" aria-labelledby="report-name"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><h2 id="report-name">Сообщить об ошибке</h2><p id="form-intro">Сохрани отчёт в файл и передай его разработчику. Форма ничего не отправляет автоматически.</p><form id="bug-form">
       <div class="fields">
         <label>Платформа<select name="platform" required><option value="">Выбери платформу</option><option>Android</option><option>Windows</option></select></label>
-        <label>Версия и сборка<input name="version" placeholder="Например, 1.5 (385)" maxlength="80" required></label>
+        <label>Версия и сборка<input name="version" placeholder="Например, 2.2 (721)" maxlength="80" required></label>
       </div>
       <label>Режим или локация<input name="context" maxlength="160" placeholder="Например, «История Скифа», Залесье"></label>
       <label>Что произошло<textarea name="problem" rows="4" maxlength="3000" required></textarea></label>
       <label>Как повторить<textarea name="steps" rows="3" maxlength="3000"></textarea></label>
       <button class="button" type="submit">Сохранить отчёт</button>
       <p class="form-status" role="status" id="form-status"></p>
-    </form>
-  </section>
-</main>
-<footer class="footer"><div class="wrap"><a class="brand" href="#top"><img class="brand-icon" src="assets/dgs-icon.png" alt="" width="30" height="30">D.G.S.</a><span>Dead Ground: Shadows</span><a id="telegram-link" hidden>Официальный Telegram</a><a href="#report">Сообщить об ошибке</a></div></footer>
-</body>
-</html>
+    </form></dialog>
+</body></html>
