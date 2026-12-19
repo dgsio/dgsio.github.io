@@ -4,7 +4,7 @@ on:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/releases.yml', '.github/scripts/sync.cjs']
+    paths: ['DGS_SmartUpdate.json', '.github/workflows/releases.yml', '.github/scripts/sync.cjs']
 permissions:
   contents: write
   pages: write

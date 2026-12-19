@@ -50,6 +50,12 @@ all('dialog').forEach(box=>{
 });
 byId('trailer').addEventListener('close',()=>video.pause());
 if(safeWebUrl(data.telegramUrl))byId('telegram-link').href=data.telegramUrl;else byId('telegram-link').remove();
+if(data.smartPatch){
+ const note=document.createElement('p');
+ note.textContent='База '+data.smartPatch.base+' · Патч '+data.smartPatch.id+' — '+data.smartPatch.info+'. При запуске игра проверит обновление.';
+ note.style.cssText='font-size:14px;line-height:1.35;color:#e5c290;margin:8px 0';
+ byId('downloads').after(note);
+}
 byId('bug-form').elements.version.value=data.build;
 $('[data-build]').textContent=data.build;
 const sizes=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n/1e6)+' МБ';
