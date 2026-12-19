@@ -137,6 +137,6 @@ el('build').textContent=data.build;
 el('sums').href=data.checksumsUrl;el('release').href=data.checksumsUrl.replace('/download/','/tag/').split('/').slice(0,-1).join('/');
 el('requirements').textContent=data.requirements.map(r=>r[1]).join(' ');
 data.history.forEach(([v,d,s])=>{let row=document.createElement('article'),title=document.createElement('h3'),p=document.createElement('p');title.textContent=v+' · '+d.split('-').reverse().join('.');p.textContent=s;row.append(title,p);el('history-list').append(row)});
-data.archive.forEach(e=>{let li=document.createElement('li');li.textContent=e.title+' · '+e.date+' · '+e.bytes.toLocaleString('ru-RU')+' байт. '+e.note;el('patch-list').append(li)});
+data.archive.forEach(e=>{let li=document.createElement('li');if(e.url){const a=document.createElement('a');a.href=e.url;a.textContent=e.title;li.append(a)}else li.textContent=e.title;li.append(' · '+e.date+' · '+e.bytes.toLocaleString('ru-RU')+' байт. '+e.note);el('patch-list').append(li)});
 function target(){const t=el(location.hash.slice(1));if(t?.matches('details'))t.open=true}target();window.addEventListener('hashchange',target);
 </script></body></html>

@@ -1,0 +1,43 @@
+name: Sync DGS releases
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/releases.yml', '.github/scripts/sync.cjs']
+permissions:
+  contents: write
+  pages: write
+concurrency: dgs-release-sync
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate release and update download data
+        run: |
+          set -eu
+          node .github/scripts/sync.cjs
+          git add -- content.js index.html archive.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync verified DGS release'
+            git push origin HEAD:main
+          fi
+      - name: Ensure Pages builds the release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ "$(git log -1 --format=%s)" = 'Sync verified DGS release' ]; then
+            state=$(gh api repos/$GITHUB_REPOSITORY/pages/builds/latest --jq '.commit + ":" + .status')
+            case "$state" in
+              "$(git rev-parse HEAD):built"|"$(git rev-parse HEAD):building"|"$(git rev-parse HEAD):queued") exit 0 ;;
+            esac
+            gh api --method POST repos/$GITHUB_REPOSITORY/pages/builds
+          fi
