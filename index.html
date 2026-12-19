@@ -5,9 +5,10 @@
 <title>D.G.S. — Dead Ground: Shadows</title>
 <meta name="description" content="Тактическая игра о выживании в Зоне. Режимы, скриншоты, новости и полные сборки D.G.S. для Android и Windows.">
 <link rel="icon" href="assets/dgs-icon.png"><link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="brand.webp" as="image"><link rel="stylesheet" href="style.css?v=camp8">
-<script defer src="content.js?v=721camp"></script><script defer src="app.js?v=camp8"></script>
-</head><body>
+<link rel="preload" href="brand.webp" as="image"><link rel="stylesheet" href="style.css?v=live1">
+<link rel="stylesheet" href="living.css?v=2">
+<script defer src="content.js?v=721camp"></script><script defer src="app.js?v=live1"></script><script defer src="atmosphere.js?v=2"></script>
+<script defer src="sound.js?v=2"></script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5 21 12 6 20.5Z"/></symbol>
@@ -19,33 +20,57 @@
 <a class="skip" href="#game">К описанию игры</a>
 <header><div class="bar"><a href="#top" class="brand" aria-label="D.G.S. — на главную"><img class="seal" width="48" height="48" src="assets/dgs-icon.png" alt=""><span class="game-name"><img src="brand.webp" alt="D.G.S."></span></a>
 <nav id="nav" aria-label="Разделы сайта"><a href="#top" class="active">Главная</a><a href="#game">Об игре</a><a href="#modes">Режимы</a><a href="#gallery">Медиа</a><a href="#news">Новости</a><a href="#community">Сообщество</a></nav>
+<button id="listen" aria-label="Включить звуки Зоны" title="Включить звуки Зоны" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="ring" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
 <button class="mini" data-open="download"><svg class="icon" aria-hidden="true"><use href="#dl"/></svg> Скачать</button>
 <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span><span></span></button></div></header>
 <main id="main">
 <section id="top" class="hero">
-<div class="land" aria-hidden="true"><picture><source media="(max-width:680px)" srcset="fire-s.webp"><img fetchpriority="high" src="fire.webp" alt=""></picture></div>
-<div class="embers" aria-hidden="true"></div>
+<div class="land" aria-hidden="true"><picture><source media="(max-width:680px)" srcset="zone/portrait.webp"><img fetchpriority="high" src="fire.webp" alt=""><canvas aria-hidden="true" id="hearth"></canvas></picture></div>
+
 <div class="hero-copy"><h1><img class="logo" src="brand.webp" fetchpriority="high" style="aspect-ratio:856/350" alt="D.G.S. — Dead Ground: Shadows"></h1>
 <p>Веди отряд через Зону, ищи артефакты и&nbsp;сражайся за&nbsp;территории в&nbsp;тактической игре с&nbsp;видом сверху.</p>
 <div class="actions"><button class="button" data-open="download"><svg class="icon" aria-hidden="true"><use href="#dl"/></svg> Скачать игру</button><button class="watch" data-open="trailer"><span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Смотреть тизер</button></div>
 </div>
-<div class="footline"><div class="switch"><button aria-label="Предыдущая обложка" class="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><b aria-live="polite">01</b><span><i></i></span>03<button aria-label="Следующая обложка" class="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div class="footline"><div class="switch"><button aria-label="Предыдущая обложка" class="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><b aria-live="polite">01</b><span><i></i></span>03<button aria-label="Следующая обложка" class="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="motion" aria-pressed="false" aria-label="Приостановить анимацию" title="Приостановить анимацию"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
 <a class="down" href="#game" aria-label="Подробнее об игре"><svg viewBox="0 0 36 36"><path d="M5 10l13 9 13-9M5 17l13 9 13-9"/></svg></a>
 <button class="platforms" data-open="download" aria-label="Версия игры, скачать для Windows и Android"><span>Версия <span data-build></span></span><svg class="icon" aria-hidden="true"><use href="#win"/></svg> <svg class="icon" aria-hidden="true"><use href="#and"/></svg></button></div></section>
-<section id="game" class="wrap split"><div><div class="kicker">Об игре</div><h2>За периметром</h2>
-<p>На Кордоне у костра ещё можно перевести дух. Дальше каждый переход придётся планировать. Сверься с картой в КПК, проверь патроны и реши, кого взять в отряд.</p><p>Детектор ведёт прямо в аномалию. Рискнёшь ради артефакта или успеешь вывести людей до выброса?</p>
-<a class="textlink" href="#modes">Выбрать режим <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<figure><button class="shot" data-shot="0"><img loading="lazy" src="assets/gallery/cordon.webp" alt="Открыть игровой кадр с Кордона"><span>＋</span></button><figcaption>Кордон &nbsp; / &nbsp; Тень Чернобыля</figcaption></figure></section>
-<section id="modes" class="modes"><div class="wrap"><div class="kicker">Игровые режимы</div><h2>Свой путь в Зоне</h2><div class="tabs" id="mode-tabs"></div><div id="stories" aria-live="polite"></div></div></section>
-<section id="gallery" class="wrap"><div class="kicker">Медиа</div><h2>Скриншоты и трейлеры</h2>
-<div class="feature"><button class="movie" data-open="trailer"><span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><strong>Сигнал</strong><small>Тизер D.G.S. &nbsp; / &nbsp; 0:26</small></button><div id="photos"></div></div>
-<button class="textlink" id="all">Все скриншоты <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></section>
-<section id="news" class="wrap"><div class="kicker">Новости и обновления</div><h2>Вести из Зоны</h2><div id="latest"></div>
-<a class="textlink" href="archive.html">Все версии и патчи <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></section>
-<section id="community"><div class="wrap"><div class="kicker">Сообщество</div><h2>У костра</h2><p>Покажи свой маршрут, найди напарников для сетевой игры и обсуди обновления с другими игроками D.G.S.</p>
+<section id="game" class="scene">
+<div class="landscape"><img src="zone/post.webp" alt="" loading="lazy"></div>
+<div class="wrap"><div class="prose reveal">
+<div class="kicker">Об игре</div><h2>За периметром</h2>
+<p>На Кордоне у костра ещё можно перевести дух. За шлагбаумом каждый переход придётся планировать. Сверься с картой в КПК, проверь патроны и реши, кого взять в отряд.</p>
+<p>Детектор ведёт прямо в аномалию. Рискнёшь ради артефакта или успеешь вывести людей до выброса?</p>
+<a class="textlink" href="#modes">Выбрать режим <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<button class="fieldshot" data-shot="0"><img loading="lazy" src="assets/gallery/cordon-small.webp" alt=""><span>Кордон<small>Открыть игровой кадр</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></svg></button>
+</div></section>
+<section id="modes" class="scene">
+<div class="landscape" id="paint" aria-hidden="true"></div>
+<div class="wrap">
+<div class="kicker">Игровые режимы</div>
+<div class="tabs" id="mode-tabs" role="group" aria-label="Категории режимов"></div>
+<div class="mode-detail" aria-live="polite" aria-atomic="true"><h2 id="story-title"></h2><p id="story-body"></p><small id="story-note"></small></div>
+<div class="storyfoot"><div class="modenav"><button aria-label="Предыдущий режим" class="prev"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><span id="position"></span><button aria-label="Следующий режим" class="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div><div id="stories" role="group" aria-label="Выбор режима"></div></div>
+</div></section>
+<section id="gallery" class="scene">
+<div class="landscape"><img loading="lazy" src="zone/lab.webp" alt=""></div>
+<div class="wrap gallery-top reveal"><div><div class="kicker">Медиа</div><h2>Кадры из игры</h2></div>
+<button class="watch reel" data-open="trailer"><span><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>Тизер «Сигнал» <small>0:26</small></button></div>
+<div class="carousel" aria-label="Игровые кадры" role="group">
+<button class="side-shot prev" aria-label="Предыдущий скриншот"><img alt="" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="main-shot" aria-label="Развернуть скриншот"><img loading="lazy" alt=""><span aria-hidden="true">＋</span></button>
+<button class="side-shot next" aria-label="Следующий скриншот"><img alt="" loading="lazy"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+<div class="roll"><strong id="roll-number"></strong><p id="shot-name" aria-live="polite"></p><button class="textlink" id="all" aria-controls="photos" aria-expanded="false">Все скриншоты <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button></div>
+<div id="photos" class="wrap" hidden></div></section>
+<section id="news" class="scene"><div class="landscape"><img loading="lazy" src="zone/radio.webp" alt=""></div>
+<div class="wrap"><div class="prose reveal"><div class="kicker">Новости и обновления</div><h2>Вести из Зоны</h2><div id="latest"></div>
+<a class="textlink" href="archive.html">Все версии и патчи <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section id="community" class="scene"><div class="landscape"><img loading="lazy" src="zone/night.webp" alt=""></div>
+<div class="wrap"><div class="prose reveal"><div class="kicker">Сообщество</div><h2>У костра</h2><p>Покажи свой маршрут, найди напарников для сетевой игры и обсуди обновления с другими игроками D.G.S.</p>
 <a class="button" id="telegram-link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg> Наш Telegram</a>
 <button class="report-button" data-open="report">Сообщить об ошибке</button>
-</div></section></main>
+</div></div></section></main>
 <footer class="bar"><a class="brand" href="#top"><img class="seal" width="48" height="48" src="assets/dgs-icon.png" alt=""><span class="game-name"><img src="brand.webp" alt="D.G.S."></span></a><a href="archive.html#install">Установка и требования</a><a href="archive.html">Архив версий</a><button data-open="download">Скачать игру</button></footer>
 <dialog id="download" aria-labelledby="download-title"><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><div class="kicker">Dead Ground: Shadows</div><h2 id="download-title">Скачать игру</h2><div id="downloads"></div><p id="choice"></p><div class="aux"><a href="archive.html#install">Как установить</a><a href="archive.html">Архив версий</a></div></dialog>
 <dialog id="trailer" aria-label="Сигнал — атмосферный тизер D.G.S."><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="signal-v7.webp" src="signal-v8.mp4"></video><p>Сигнал &nbsp; / &nbsp; Кинематографический тизер D.G.S.</p></dialog>

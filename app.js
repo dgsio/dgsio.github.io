@@ -18,6 +18,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=
 const slides=['fire','zone','rail'];let slide=0;
 function switchScene(step){
  slide=(slide+step+3)%3;
+ $('.hero').dataset.slide=slide;
  const land=$('.land');
  if(land.children.length===1){
   for(const name of slides.slice(1)){
@@ -36,13 +37,6 @@ function swipe(el,cb){
  el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.7)cb(dx<0?1:-1)},{passive:true});
 }
 swipe($('.hero'),switchScene);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- for(let i=0;i<(innerWidth>700?33:12);i++){
-  const ember=make('i');ember.style.cssText='left:'+Math.random()*99+'%;animation-delay:-'+Math.random()*18+'s;animation-duration:'+(7+Math.random()*12)+'s;scale:'+(Math.random()+.28);
-  $('.embers').append(ember);
- }
- new IntersectionObserver(([entry])=>all('.embers i').forEach(el=>el.style.animationPlayState=entry.isIntersecting?'running':'paused')).observe($('.hero'));
-}
 const video=$('video');
 function openDialog(id){
  menu(false);const box=byId(id);if(!box.open)box.showModal();
@@ -88,14 +82,52 @@ const groups=[
  ['Онлайн',[['Онлайн','Собери комнату, выбери стартовую локацию и договорись о перемирии или вступай в бой. Тестовый режим доступен на Android 64-bit и Windows x64.'],data.modeGroups[3].modes[1]]],
  ['Дополнения',[['Новые земли','Пройди «Последний сигнал», сразись на «Арене» или возьми заказ у «Контрактника». В «Пустоши» придётся отбиваться от волн противников.'],['История Скифа','Начни на Малой Зоне. В этой кампании у Скифа свой КПК, а в пути нужно следить за голодом, жаждой и сном. Доступен и «Захват Зоны».'],['Тёплый след','С 25 декабря 2026 года по 10 января 2027 года. Метель оборвала связь между укрытиями. Верни свет на дорогу и выведи смену к огню.']]]
 ];
-function story(g){
- all('.tabs button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===g)));
- byId('stories').replaceChildren();
- groups[g][1].forEach(([name,body,note],j)=>{
-  const item=make('details');item.name='story';item.open=j===0;item.append(make('summary',name+(note?' · '+note:'')),make('p',body));byId('stories').append(item);
- });
+const modeArt=['station','ships','marsh','loop','survival','guide','expedition','war','flag','global','arena','online','allin','lands','story','winter'];
+const route=groups.flatMap(([,items],group)=>items.map((item,index)=>({item,group,index})));
+const fmt=i=>String(i).padStart(2,'0');
+let activeMode=-1;
+function story(group,index=0){
+ const next=route.findIndex(r=>r.group===group&&r.index===index);
+ if(next<0||next===activeMode)return;
+ const [name,body,note]=route[next].item;
+ const art=i=>'zone/'+modeArt[i]+'.webp';
+ const tabs=all('.tabs button');
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
+ const host=byId('stories');
+ if(route[activeMode]?.group!==group){
+  host.replaceChildren();
+  groups[group][1].forEach(([label],k)=>{
+   const b=make('button'),pic=make('img'),slot=next-index+k;
+   b.type='button';b.setAttribute('aria-label',label);
+   pic.loading='lazy';pic.src=art(slot);pic.alt='';
+   b.append(pic,make('span',label));b.onclick=()=>story(group,k);host.append(b);
+  });
+ }
+ activeMode=next;
+ for(const [i,b] of [...host.children].entries())b.setAttribute('aria-pressed',String(i===index));
+ const paint=byId('paint'),layer=make('img');
+ const mode=modeArt[next];paint.parentElement.dataset.mode=mode;
+ layer.alt='';layer.loading=next===0?'lazy':'eager';layer.decoding='async';
+ for(const prev of [...paint.children]) if(!prev.classList.contains('present'))prev.remove();
+ layer.onload=()=>{
+   if(activeMode!==next||layer.parentElement!==paint)return;
+   requestAnimationFrame(()=>layer.classList.add('present'));
+   for(const old of [...paint.children])if(old!==layer)setTimeout(()=>old.remove(),720);
+ };
+ layer.onerror=()=>layer.remove();
+ layer.src=art(next);paint.append(layer);
+ byId('story-title').textContent=name;
+ byId('story-body').textContent=body;
+ byId('story-note').textContent=note||'';
+ byId('position').textContent=fmt(next+1)+' / '+fmt(route.length);
+ if(!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  $('.mode-detail').animate([{opacity:.42,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'ease-out'});
 }
 groups.forEach(([label],i)=>{const btn=make('button',label);btn.onclick=()=>story(i);byId('mode-tabs').append(btn)});story(0);
+function moveMode(step){const m=route[(activeMode+step+route.length)%route.length];story(m.group,m.index)}
+$('.modenav .prev').onclick=()=>moveMode(-1);
+$('.modenav .next').onclick=()=>moveMode(1);
+swipe($('#modes'),moveMode);
 const viewer=byId('viewer'),stage=$('.stage'),shots=data.gallery;
 let current=0,expanded=false;
 function zoom(state){stage.classList.toggle('zoom',state);byId('scale').textContent=state?'−':'＋';byId('scale').setAttribute('aria-label',state?'Уменьшить кадр':'Увеличить кадр')}
@@ -104,14 +136,36 @@ function frame(i){
  byId('caption').textContent=(current+1)+' / '+shots.length+'   ·   '+pic.title;
 }
 function showShot(i){frame(i);openDialog('viewer')}
-function grid(){
- byId('photos').replaceChildren();
- (expanded?shots.map((_,i)=>i):[5,2,8,7]).forEach(i=>{
-  let b=make('button',null,'shot'),img=make('img');img.src=shots[i].thumb;img.alt=shots[i].title;img.loading='lazy';b.append(img);b.onclick=()=>showShot(i);byId('photos').append(b);
+let featured=0;
+function feature(index){
+ featured=(index+shots.length)%shots.length;
+ const items=all('.carousel img');
+ items.forEach((img,j)=>{
+   const shot=shots[(featured+j-1+shots.length)%shots.length];
+   img.src=j===1?shot.src:shot.thumb;
+   img.alt=j===1?shot.alt:'';
  });
+ if(index!==0&&!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)items[1].animate([{opacity:.55},{opacity:1}],{duration:285});
+ byId('roll-number').textContent=fmt(featured+1)+' / '+fmt(shots.length);
+ byId('shot-name').textContent=shots[featured].title;
 }
-grid();$('.shot[data-shot]').onclick=()=>showShot(0);
-byId('all').onclick=()=>{expanded=!expanded;$('.feature').classList.toggle('expanded',expanded);grid();byId('all').innerHTML=(expanded?'Свернуть':'Все скриншоты')+icon('arrow');if(!expanded)byId('gallery').scrollIntoView()};
+feature(0);
+$('.main-shot').onclick=()=>showShot(featured);
+$('.side-shot.prev').onclick=()=>feature(featured-1);
+$('.side-shot.next').onclick=()=>feature(featured+1);
+swipe($('.carousel'),d=>feature(featured+d));
+$('.carousel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')feature(featured+1);if(e.key==='ArrowLeft')feature(featured-1)});
+$('[data-shot]').onclick=()=>showShot(0);
+byId('all').onclick=()=>{
+ const grid=byId('photos');
+ if(!grid.children.length)shots.forEach((s,i)=>{
+  const b=make('button',null,'shot'),img=make('img');
+  img.src=s.thumb;img.alt=s.title;img.loading='lazy';b.append(img);b.onclick=()=>showShot(i);grid.append(b);
+ });
+ expanded=!expanded;grid.hidden=!expanded;
+ byId('all').setAttribute('aria-expanded',String(expanded));
+ byId('all').firstChild.textContent=expanded?'Свернуть ':'Все скриншоты ';
+};
 byId('scale').onclick=stage.onclick=()=>zoom(!stage.classList.contains('zoom'));
 $('#viewer .next').onclick=()=>frame(current+1);$('#viewer .prev').onclick=()=>frame(current-1);
 swipe(stage,step=>{if(!stage.classList.contains('zoom'))frame(current+step)});
@@ -123,7 +177,7 @@ const news=[
 ];
 news.forEach(([date,title,body])=>{
  const row=make('details'),head=make('summary'),time=make('time',date.split('-').reverse().join('.'));time.dateTime=date;
- head.append(time,make('span',title));row.append(head,make('p',body));byId('latest').append(row);
+ head.append(time,make('span',title));row.name="bulletin";row.open=!byId('latest').children.length;row.append(head,make('p',body));byId('latest').append(row);
 });
 function handleHash(){
  const id=location.hash.slice(1);
