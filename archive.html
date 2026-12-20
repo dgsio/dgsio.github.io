@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/dgs-icon.png"><link rel="stylesheet" href="style.css?v=camp8"><title>Архив версий — D.G.S.</title><script src="content.js?v=724b721"></script></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/dgs-icon.png"><link rel="stylesheet" href="style.css?v=camp8"><title>Архив версий — D.G.S.</title><script src="content.js?v=724b721"></script><script defer src="live-release.js?v=1"></script></head><body>
 <div class="bar"><a href="./" class="brand"><img class="seal" width="48" height="48" src="assets/dgs-icon.png" alt=""><span class="game-name"><img src="brand.webp" alt="D.G.S."></span></a><a href="./" class="textlink" style="margin:0">На главную</a><a href="./#download" class="mini">Скачать</a></div>
 <main class="wrap archive">
 <div class="kicker">Dead Ground: Shadows</div><h1>Архив версий</h1>
@@ -133,10 +133,14 @@
       <h2>Журнал версий</h2><div id="history-list"></div></section>
 </main><script>
 const data=window.DGS,el=id=>document.getElementById(id);
+function showReleases(){
+el('history-list').replaceChildren();el('patch-list').replaceChildren();
 el('build').textContent=data.build;
 el('sums').href=data.checksumsUrl;el('release').href=data.checksumsUrl.replace('/download/','/tag/').split('/').slice(0,-1).join('/');
 el('requirements').textContent=data.requirements.map(r=>r[1]).join(' ');
 data.history.forEach(([v,d,s])=>{let row=document.createElement('article'),title=document.createElement('h3'),p=document.createElement('p');title.textContent=v+' · '+d.split('-').reverse().join('.');p.textContent=s;row.append(title,p);el('history-list').append(row)});
 data.archive.forEach(e=>{let li=document.createElement('li');if(e.url){const a=document.createElement('a');a.href=e.url;a.textContent=e.title;li.append(a)}else li.textContent=e.title;li.append(' · '+e.date+' · '+e.bytes.toLocaleString('ru-RU')+' байт. '+e.note);el('patch-list').append(li)});
+}
+showReleases();window.addEventListener('dgs-release',showReleases);
 function target(){const t=el(location.hash.slice(1));if(t?.matches('details'))t.open=true}target();window.addEventListener('hashchange',target);
 </script></body></html>

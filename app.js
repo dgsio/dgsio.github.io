@@ -50,12 +50,15 @@ all('dialog').forEach(box=>{
 });
 byId('trailer').addEventListener('close',()=>video.pause());
 if(safeWebUrl(data.telegramUrl))byId('telegram-link').href=data.telegramUrl;else byId('telegram-link').remove();
-if(data.smartPatch){
+function showPatch(){
+ byId('patch-info')?.remove()
+ if(!data.smartPatch)return
  const note=document.createElement('p');
- note.textContent='База '+data.smartPatch.base+' · Патч '+data.smartPatch.id+' — '+data.smartPatch.info+'. При запуске игра проверит обновление.';
+ note.id='patch-info';note.textContent='База '+data.smartPatch.base+' · Патч '+data.smartPatch.id+' — '+data.smartPatch.info+'. В игре открой «Обновления» → «Проверить обновления».';
  note.style.cssText='font-size:14px;line-height:1.35;color:#e5c290;margin:8px 0';
  byId('downloads').after(note);
 }
+showPatch();
 byId('bug-form').elements.version.value=data.build;
 $('[data-build]').textContent=data.build;
 const sizes=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n/1e6)+' МБ';
@@ -176,14 +179,30 @@ byId('scale').onclick=stage.onclick=()=>zoom(!stage.classList.contains('zoom'));
 $('#viewer .next').onclick=()=>frame(current+1);$('#viewer .prev').onclick=()=>frame(current-1);
 swipe(stage,step=>{if(!stage.classList.contains('zoom'))frame(current+step)});
 viewer.addEventListener('keydown',e=>{if(e.key==='ArrowRight')frame(current+1);if(e.key==='ArrowLeft')frame(current-1)});
+function showNews(){
+const list=byId('latest'),opened=list.children.length?[...list.children].findIndex(x=>x.open):0;
+list.replaceChildren();
 const news=[
  ['2026-12-25','Сезонное событие «Тёплый след»','С 25 декабря по 10 января включительно на Кордоне пройдёт зимняя смена. Восстанови связь между укрытиями и проведи людей сквозь метель.'],
  ...data.history.slice(0,1).map(([v,d,s])=>[d,v==='2.2 (721)'?'Выживание 2.0 и HD-карты · '+v:'Обновление '+v,s]),
  ['2026-12-14','Лобби, тайники и КПК · 2.0 (558)','В онлайне обновились лобби и контакты в КПК. В классических режимах на занятых базах загорается огонь, а на экране видно, сколько очков перков осталось.']
 ];
-news.forEach(([date,title,body])=>{
+news.forEach(([date,title,body],i)=>{
  const row=make('details'),head=make('summary'),time=make('time',date.split('-').reverse().join('.'));time.dateTime=date;
- head.append(time,make('span',title));row.name="bulletin";row.open=!byId('latest').children.length;row.append(head,make('p',body));byId('latest').append(row);
+ head.append(time,make('span',title));row.name="bulletin";row.open=i===opened;row.append(head,make('p',body));byId('latest').append(row);
+});
+}
+showNews();
+window.addEventListener('dgs-release',()=>{
+ const badge=$('[data-build]'),version=byId('bug-form').elements.version;
+ if(version.value===badge.textContent)version.value=data.build;
+ badge.textContent=data.build;
+ builds.forEach((link,i)=>{
+  const f=data.downloads[i];
+  link.href=f.url;
+  link.querySelector('small').textContent=f.version+' · '+sizes(f.bytes)
+ });
+ showPatch();showNews();
 });
 function handleHash(){
  const id=location.hash.slice(1);
