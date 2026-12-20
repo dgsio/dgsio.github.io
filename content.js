@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (724)",
+  "build": "2.2 (725)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (725)",
+      "2026-12-20",
+      "Smart Update · Windows, Android 64, Android 32 · 5,27 МБ. Исправлено белое пятно HD на Болотах. Последний контакт больше не рисуется для мутантов. В классических режимах выпавшие трофеи уничтоженной стаи собраны под одной меткой; шансы и количество выпавших трофеев не изменены. Только для полной базы 721 с официального сайта."
+    ],
     [
       "2.2 (724)",
       "2026-12-20",
@@ -417,6 +422,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (725)",
+      "date": "2026-12-20",
+      "bytes": 5272257,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (724)",
       "date": "2026-12-20",
       "bytes": 5252584,
@@ -474,8 +485,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 724,
-    "info": "Windows, Android 64, Android 32 · 5,25 МБ",
+    "id": 725,
+    "info": "Windows, Android 64, Android 32 · 5,27 МБ",
     "base": "2.2 (721)"
   }
 };
