@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (725)",
+  "build": "2.2 (729)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (729)",
+      "2026-12-20",
+      "Smart Update · Windows, Android 64, Android 32 · 10,39 МБ. Обновлена полевая визуализация поиска артефактов: пять детекторов, рука и рукав по экипировке носителя, адаптация пальцев к форме артефакта, анимация опускания прибора и осмотра находки. Штатный 2D-инвентарь и обычные костры сохранены. Сюжетные субтитры в Мёртвом эфире, Тени Чернобыля и Чистом небе перенесены вниз, с учётом HUD. Только для полной базы 721 с официального сайта."
+    ],
     [
       "2.2 (725)",
       "2026-12-20",
@@ -422,6 +427,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (729)",
+      "date": "2026-12-20",
+      "bytes": 10392851,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (725)",
       "date": "2026-12-20",
       "bytes": 5272257,
@@ -485,8 +496,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 725,
-    "info": "Windows, Android 64, Android 32 · 5,27 МБ",
+    "id": 729,
+    "info": "Windows, Android 64, Android 32 · 10,39 МБ",
     "base": "2.2 (721)"
   }
 };
