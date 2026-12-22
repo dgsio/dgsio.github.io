@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (747)",
+  "build": "2.2 (757)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (757)",
+      "2026-12-22",
+      "Smart Update · Windows, Android 64, Android 32 · 11,65 МБ. D.G.S. 2.2 (757) — награда за срочную охоту\n\n• В карточке срочного заказа на мутантов до и после принятия теперь отображается фактическая награда с учётом надбавки за срочность.\n• Выплаты, условия заказов, сроки и формат сохранений не изменены."
+    ],
     [
       "2.2 (747)",
       "2026-12-21",
@@ -437,6 +442,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (757)",
+      "date": "2026-12-22",
+      "bytes": 11649554,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (747)",
       "date": "2026-12-21",
       "bytes": 11452717,
@@ -518,8 +529,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 747,
-    "info": "Windows, Android 64, Android 32 · 11,45 МБ",
+    "id": 757,
+    "info": "Windows, Android 64, Android 32 · 11,65 МБ",
     "base": "2.2 (721)"
   }
 };
