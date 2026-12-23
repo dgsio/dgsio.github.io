@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (764)",
+  "build": "2.2 (769)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (769)",
+      "2026-12-23",
+      "Smart Update · Windows, Android 64, Android 32 · 11,71 МБ. Исправлены сбои сохранения при сворачивании игры. Расширена диагностика ошибок сохранения."
+    ],
     [
       "2.2 (764)",
       "2026-12-22",
@@ -447,6 +452,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (769)",
+      "date": "2026-12-23",
+      "bytes": 11708197,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (764)",
       "date": "2026-12-22",
       "bytes": 11653062,
@@ -540,8 +551,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 764,
-    "info": "Windows, Android 64, Android 32 · 11,65 МБ",
+    "id": 769,
+    "info": "Windows, Android 64, Android 32 · 11,71 МБ",
     "base": "2.2 (721)"
   }
 };
