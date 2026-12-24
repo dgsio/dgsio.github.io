@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (769)",
+  "build": "2.2 (782)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (782)",
+      "2026-12-23",
+      "Smart Update · Windows, Android 64, Android 32 · 117,46 МБ. Новое дополнение ANTHOLOGY: «Мёртвая частота». Улучшена плавность классических режимов после выброса и работа рюкзака. Исправлено присвоение званий новым NPC после загрузки и восстановление летящих гранат в сохранениях ANTHOLOGY. Тактика НПС и мутантов включена постоянно в поддерживаемых режимах. Обновление для базы 721."
+    ],
     [
       "2.2 (769)",
       "2026-12-23",
@@ -452,6 +457,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (782)",
+      "date": "2026-12-23",
+      "bytes": 117463399,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (769)",
       "date": "2026-12-23",
       "bytes": 11708197,
@@ -551,8 +562,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 769,
-    "info": "Windows, Android 64, Android 32 · 11,71 МБ",
+    "id": 782,
+    "info": "Windows, Android 64, Android 32 · 117,46 МБ",
     "base": "2.2 (721)"
   }
 };
