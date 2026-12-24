@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (784)",
+  "build": "2.2 (791)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (791)",
+      "2026-12-24",
+      "Smart Update · Windows, Android 64, Android 32 · 123,68 МБ. Тёплый след: исправлен запуск зимнего мира на актуальной сборке.\nВ лагере «Снабжение» открывает классическую торговлю. Снабженец принимает обычную добычу из рюкзака, в том числе фонящие артефакты. Сюжетный груз и надетые предметы не продаются.\nВ зимнем режиме уменьшены обычный правый блок управления и раскрытая панель «Тактика»."
+    ],
     [
       "2.2 (784)",
       "2026-12-24",
@@ -462,6 +467,12 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (791)",
+      "date": "2026-12-24",
+      "bytes": 123679556,
+      "note": "Windows, Android 64, Android 32 · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (784)",
       "date": "2026-12-24",
       "bytes": 123412012,
@@ -573,8 +584,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 784,
-    "info": "Windows, Android 64, Android 32 · 123,41 МБ",
+    "id": 791,
+    "info": "Windows, Android 64, Android 32 · 123,68 МБ",
     "base": "2.2 (721)"
   }
 };
