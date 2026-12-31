@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (792)",
+  "build": "2.2 (811)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (811)",
+      "2026-12-31",
+      "Smart Update · Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ. D.G.S. 2.5: открыт бета-тест Lost Alpha. При запуске игры появилась новая заставка."
+    ],
     [
       "2.2 (792)",
       "2026-12-24",
@@ -472,6 +477,18 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (811)",
+      "date": "2026-12-31",
+      "bytes": 495563129,
+      "note": "Android 64, Android 32 · через игру"
+    },
+    {
+      "title": "Smart Update · 2.2 (811)",
+      "date": "2026-12-31",
+      "bytes": 495563393,
+      "note": "Windows · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (792)",
       "date": "2026-12-24",
       "bytes": 123680079,
@@ -595,8 +612,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 792,
-    "info": "Windows, Android 64, Android 32 · 123,68 МБ",
+    "id": 811,
+    "info": "Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ",
     "base": "2.2 (721)"
   }
 };
