@@ -1,5 +1,5 @@
 window.DGS = {
-  "build": "2.2 (811)",
+  "build": "2.2 (812)",
   "modeGroups": [
     {
       "title": "Сюжетные кампании",
@@ -179,6 +179,11 @@ window.DGS = {
     ]
   ],
   "history": [
+    [
+      "2.2 (812)",
+      "2027-01-01",
+      "Smart Update · Windows 495,64 МБ, Android 64 495,64 МБ, Android 32 495,64 МБ. D.G.S. 2.5 Beta. В Lost Alpha исправлен выбор Волка и других целей на карте. При перекрытии меток можно выбрать действие. Автосохранение по умолчанию каждые 2 минуты активной игры. Убраны неподдерживаемые быстрые команды, фон кнопок стал прозрачнее. Обновлены надписи при запуске игры."
+    ],
     [
       "2.2 (811)",
       "2026-12-31",
@@ -477,6 +482,18 @@ window.DGS = {
   "checksumsUrl": "https://github.com/viktor005675600-ops/dgs-releases/releases/download/v2.0.721/DGS_2_2_721_SHA256.txt",
   "archive": [
     {
+      "title": "Smart Update · 2.2 (812)",
+      "date": "2027-01-01",
+      "bytes": 495637084,
+      "note": "Android 64, Android 32 · через игру"
+    },
+    {
+      "title": "Smart Update · 2.2 (812)",
+      "date": "2027-01-01",
+      "bytes": 495637348,
+      "note": "Windows · через игру"
+    },
+    {
       "title": "Smart Update · 2.2 (811)",
       "date": "2026-12-31",
       "bytes": 495563129,
@@ -612,8 +629,8 @@ window.DGS = {
   "telegramUrl": "https://t.me/+UvgNDP-9MthmOTIy",
   "reportEndpoint": null,
   "smartPatch": {
-    "id": 811,
-    "info": "Windows 495,56 МБ, Android 64 495,56 МБ, Android 32 495,56 МБ",
+    "id": 812,
+    "info": "Windows 495,64 МБ, Android 64 495,64 МБ, Android 32 495,64 МБ",
     "base": "2.2 (721)"
   }
 };
